@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade | Plumi</title>
+<meta name="description" content="O que o Plumi guarda, o que sai do seu PC e quando. Resumo: sem telemetria, e a internet só é usada quando você pede.">
+<link rel="icon" href="img/logo-32.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+  <a class="btn btn-main" href="./#baixar" data-download data-win>Baixar grátis</a>
+</div></header>
+<main class="wrap doc" id="conteudo">
+  <h1>Privacidade</h1>
+  <p class="upd">Atualizado em 22 de dezembro de 2026</p>
+
+  <div class="box"><b>Resumo:</b> o Plumi não tem telemetria. O que ele descobre sobre o seu PC fica no seu PC. A internet só é usada quando você clica em algo que precisa dela.</div>
+
+  <h2>O que o app guarda no seu PC</h2>
+  <ul>
+    <li>O histórico dos ajustes, com o valor original de cada um, pra você poder desfazer. Fica em <code>%APPDATA%\Plumi</code>.</li>
+    <li>Suas preferências (tema, favoritos, sobreposições) e o resultado dos testes que você rodou.</li>
+    <li>A chave do Pro, se você ativar. Ela é conferida no próprio PC, sem internet.</li>
+  </ul>
+  <p>Nada disso é enviado pra gente. Se você desinstalar e apagar essa pasta, não sobra nada.</p>
+
+  <h2>Quando o app usa a internet</h2>
+  <p>Só quando você pede, e o app avisa antes:</p>
+  <ul>
+    <li><b>Testes de internet:</b> medem a resposta e a velocidade usando servidores da Cloudflare. O download de teste gasta 25 MB e é descartado.</li>
+    <li><b>Teste e troca de DNS:</b> pergunta a alguns servidores de DNS públicos qual responde mais rápido.</li>
+    <li><b>Ping na sobreposição:</b> se você ligar, mede o tempo de resposta enquanto estiver ligada.</li>
+    <li><b>Instalar e atualizar programas:</b> usa o winget, da própria Microsoft.</li>
+  </ul>
+  <p>Nesses casos, os servidores de quem responde (Cloudflare, provedores de DNS, Microsoft) veem o seu IP, como em qualquer acesso à internet. O Plumi não manda dados do seu PC junto.</p>
+
+  <h2>"Copiar pra minha IA"</h2>
+  <p>Esse relatório vai pra sua área de transferência, e só sai do PC se você colar em algum lugar. Ele nunca inclui IP, senha, nome de usuário, nome do PC ou número de série.</p>
+
+  <h2>Este site</h2>
+  <p>Sem cookies, sem ferramenta de análise e sem nada carregado de outros sites. A única coisa que o site guarda é a sua escolha de tema claro ou escuro, no seu próprio navegador. A empresa que hospeda o site pode guardar registros técnicos de acesso (como IP e horário) por segurança, como em qualquer site.</p>
+  <p>O link do Discord leva pra fora do site. Lá vale a privacidade do próprio Discord.</p>
+  <p>Pra mostrar o aviso de Windows 10, o site pergunta ao seu navegador a versão do Windows. Essa informação fica no seu navegador e não é enviada pra lugar nenhum.</p>
+
+  <h2>Compra do Pro</h2>
+  <p>O pagamento é feito por uma empresa de pagamentos, que trata os dados do cartão ou do Pix. A gente recebe só o necessário pra mandar a chave e cuidar de reembolso: seu e-mail e o que você comprou.</p>
+
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode pedir pra ver, corrigir ou apagar os dados da sua compra. É só escrever pra <span data-contact>o e-mail de suporte (em breve aqui)</span>.</p>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="./"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+  <nav aria-label="Rodapé"><a href="./">Início</a><a href="pro.html">Pro</a><a href="termos.html">Termos</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
