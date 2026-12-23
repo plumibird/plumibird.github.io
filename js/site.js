@@ -7,6 +7,15 @@ const CONFIG = {
 };
 
 document.documentElement.classList.add('js');
+const EN = document.documentElement.lang.startsWith('en');
+const L = (pt, en) => (EN ? en : pt);
+// Idioma: /en/x <-> /x. Sem escolha salva, quem não usa português cai uma vez na versão em inglês.
+const PT_ONLY = ['/anuncie'];
+const enPath = (p) => (PT_ONLY.includes(p.replace(/\.html$/, '')) ? '/en/' : '/en' + (p === '/' ? '/' : p));
+const ptPath = (p) => p.replace(/^\/en(\/|$)/, '/');
+try {
+  if (!localStorage.getItem('fb-lang') && !EN && !/^pt/i.test(navigator.language || 'pt') && !document.querySelector('meta[name="robots"][content="noindex"]')) location.replace(enPath(location.pathname) + location.hash);
+} catch {}
 if (CONFIG.contact) for (const el of document.querySelectorAll('[data-contact]')) { el.href = 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent('Anunciar no Plumi'); el.removeAttribute('target'); }
 if (CONFIG.released) for (const el of document.querySelectorAll('[data-soon]')) el.remove();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,18 +96,21 @@ const SUN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="1
 const topWrap = $('.top .wrap');
 if (topWrap) {
   const tb = document.createElement('button'); tb.className = 'theme'; tb.type = 'button';
-  const paint = () => { const dark = document.documentElement.dataset.theme === 'dark'; tb.innerHTML = dark ? SUN : MOON; tb.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema escuro'); };
+  const paint = () => { const dark = document.documentElement.dataset.theme === 'dark'; tb.innerHTML = dark ? SUN : MOON; tb.setAttribute('aria-label', dark ? L('Usar tema claro', 'Use light theme') : L('Usar tema escuro', 'Use dark theme')); };
   tb.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next; try { localStorage.setItem('fb-theme', next); } catch {}
     paint();
   });
   paint(); topWrap.insertBefore(tb, $('.btn', topWrap));
-  topWrap.insertBefore(Object.assign(document.createElement('a'), { className: 'theme dc', href: DISCORD, target: '_blank', rel: 'noopener', ariaLabel: 'Discord do Plumi', title: 'Discord do Plumi', innerHTML: DC }), tb);
+  topWrap.insertBefore(Object.assign(document.createElement('a'), { className: 'theme dc', href: DISCORD, target: '_blank', rel: 'noopener', ariaLabel: L('Discord do Plumi', 'Plumi on Discord'), title: L('Discord do Plumi', 'Plumi on Discord'), innerHTML: DC }), tb);
+  const lang = Object.assign(document.createElement('a'), { className: 'theme lang', href: (EN ? ptPath(location.pathname) : enPath(location.pathname)) + location.hash, hreflang: EN ? 'pt-BR' : 'en', lang: EN ? 'pt-BR' : 'en', textContent: EN ? 'PT' : 'EN', title: EN ? 'Ver em português' : 'View in English' });
+  lang.addEventListener('click', () => { try { localStorage.setItem('fb-lang', EN ? 'pt' : 'en'); } catch {} });
+  topWrap.insertBefore(lang, tb);
 }
 
 const ARR = '<svg class="i arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const PIU = ['Piu! Me leva?', 'É grátis!', 'Bora?', 'Piu!'];
+const PIU = EN ? ['Tweet! Take me?', "It's free!", 'Shall we?', 'Tweet!'] : ['Piu! Me leva?', 'É grátis!', 'Bora?', 'Piu!'];
 $$('.btn').forEach((b, i) => {
   b.insertAdjacentHTML('afterbegin', '<span class="bg" aria-hidden="true"></span>');
   if (b.matches('.btn-big, .plan .btn-main, [data-buy]')) b.insertAdjacentHTML('beforeend', ARR);
@@ -111,25 +123,26 @@ if (!reduce && matchMedia('(pointer: fine)').matches) $$('.btn-big').forEach((b)
 });
 
 document.addEventListener('click', (e) => {
+  const SOON = L('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', 'Tweet! Downloads open with the 0.1.0 beta launch. Join the Discord to hear first!');
   const fl = e.target.closest('[data-file]');
   if (fl) {
     feathers(fl);
-    if (!CONFIG.released) { e.preventDefault(); toast('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', true); }
-    else toast('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.');
+    if (!CONFIG.released) { e.preventDefault(); toast(SOON, true); }
+    else toast(L('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.', 'Tweet! Downloading. If Windows shows a warning, just follow the steps below.'));
   }
   const c = e.target.closest('[data-copy-text]');
-  if (c) { navigator.clipboard?.writeText(c.dataset.copyText).then(() => { c.textContent = 'Copiado'; setTimeout(() => { c.textContent = 'Copiar'; }, 1600); }); }
+  if (c) { navigator.clipboard?.writeText(c.dataset.copyText).then(() => { c.textContent = L('Copiado', 'Copied'); setTimeout(() => { c.textContent = L('Copiar', 'Copy'); }, 1600); }); }
   const d = e.target.closest('[data-download]');
   if (d) {
     feathers(d);
-    if (CONFIG.download) { d.href = CONFIG.download; return; }
-    e.preventDefault(); toast('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', true);
+    if (CONFIG.download) { d.href = EN ? enPath(CONFIG.download) : CONFIG.download; return; }
+    e.preventDefault(); toast(SOON, true);
   }
   const b = e.target.closest('[data-buy]');
   if (b) {
     const url = { life: CONFIG.buyLife, month: CONFIG.buyMonth, family: CONFIG.buyFamily }[b.dataset.buy];
     if (url) { b.href = url; return; }
-    e.preventDefault(); toast('A venda do Pro abre depois do beta. Entra no Discord pra saber quando abrir.', true);
+    e.preventDefault(); toast(L('A venda do Pro abre depois do beta. Entra no Discord pra saber quando abrir.', 'Pro sales open after the beta. Join the Discord to know when.'), true);
   }
 });
 
@@ -137,19 +150,19 @@ document.addEventListener('click', (e) => {
   const box = $('.os-note'); if (!box) return;
   const ua = navigator.userAgent, mobile = /Android|iPhone|iPad|Mobile/i.test(ua), mac = /Macintosh/.test(ua) && !mobile;
   let msg = '';
-  if (mobile) msg = 'Você está no celular. O Plumi é pra PC com Windows 11. <button type="button" data-copy>Copiar o link</button> e abrir no PC depois.';
-  else if (mac || /Linux/.test(ua) && !/Windows/.test(ua)) msg = 'O Plumi é só pra Windows 11. No Mac ou Linux ele não roda.';
+  if (mobile) msg = L('Você está no celular. O Plumi é pra PC com Windows 11. <button type="button" data-copy>Copiar o link</button> e abrir no PC depois.', 'You are on a phone. Plumi is for Windows 11 PCs. <button type="button" data-copy>Copy the link</button> and open it on your PC later.');
+  else if (mac || /Linux/.test(ua) && !/Windows/.test(ua)) msg = L('O Plumi é só pra Windows 11. No Mac ou Linux ele não roda.', 'Plumi is for Windows 11 only. It does not run on Mac or Linux.');
   else if (/Windows/.test(ua) && navigator.userAgentData?.getHighEntropyValues) {
     try {
       const { platformVersion } = await navigator.userAgentData.getHighEntropyValues(['platformVersion']);
       const major = parseInt(platformVersion, 10);
-      if (major > 0 && major < 13) msg = 'Parece que seu PC está no Windows 10. O Plumi foi testado só no Windows 11: no 10 ele abre e mostra o Raio-X, mas os ajustes ficam travados até a gente testar cada um.';
+      if (major > 0 && major < 13) msg = L('Parece que seu PC está no Windows 10. O Plumi foi testado só no Windows 11: no 10 ele abre e mostra o Raio-X, mas os ajustes ficam travados até a gente testar cada um.', 'Looks like your PC runs Windows 10. Plumi has only been tested on Windows 11: on 10 it opens and shows the X-Ray, but tweaks stay locked until we test each one.');
     } catch {  }
   }
   if (!msg) return;
   box.querySelector('span').innerHTML = msg; box.classList.add('show');
   box.querySelector('[data-copy]')?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('Link copiado. É só abrir no PC.'); }
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast(L('Link copiado. É só abrir no PC.', 'Link copied. Just open it on your PC.')); }
     catch { toast(location.href.split('#')[0]); }
   });
 })();
@@ -178,7 +191,7 @@ if (tw) {
   const set = (on) => {
     sw.setAttribute('aria-checked', on);
     note.hidden = false;
-    msg.textContent = on ? 'Feito. Guardamos o valor de antes no Histórico.' : 'Voltou como era. Nada ficou pra trás.';
+    msg.textContent = on ? L('Feito. Guardamos o valor de antes no Histórico.', 'Done. We saved the previous value in History.') : L('Voltou como era. Nada ficou pra trás.', 'Back to how it was. Nothing left behind.');
     $('.tw-toast button', tw).hidden = !on;
     if (on) feathers(sw, 12);
   };
@@ -186,7 +199,18 @@ if (tw) {
   $('.tw-toast button', tw).addEventListener('click', () => set(false));
 }
 
-const GAL = [
+const GAL = EN ? [
+  ['raiox', 'X-Ray', '01-raiox', 'Looks at the PC and shows what to do', 'Memory, disk, startup, Windows and more. Each problem shows up with the fix right below it.', "If the PC is fine, Plumi says it's fine. It won't invent problems to sell you anything."],
+  ['otimizar', 'Optimize', '19-otimizar-saber-mais', 'Every tweak explains what it does', 'When it helps, when it makes no difference, the risk, even the registry key it changes. You decide with your eyes open.', "No tweak promises FPS. If it won't help your PC, we tell you to leave it alone."],
+  ['limpeza', 'Cleanup', '07-limpeza', 'Space back, with the list first', 'Temp files, caches, update leftovers. You see what goes and how much space it takes before anything is deleted.', 'Never deletes programs, documents or anything from the system. And never without showing the list.'],
+  ['arquivos', 'Large files', '08-arquivos', "Find what's filling your disk", 'Searches your folders and tells you, file by file, whether it is safe to remove.', 'Windows and program folders are left out. Everything goes to the Recycle Bin, so you can get it back.'],
+  ['rede', 'Internet', '09-rede', 'Understand your internet', 'DNS test, lag under load and Wi-Fi signal, explaining what each number means.', 'The test only uses the internet when you click. Nothing leaves the PC on its own.'],
+  ['ovl', 'Overlays', '11-ovl-perf', 'CPU, memory and FPS on top of the game', 'A small transparent window in the corner, set up your way. FPS and frame time in Pro.', "Doesn't touch the game: it's a separate window on top. Nothing is injected into it.", true],
+  ['perfis', 'Game Mode', '04-perfis', 'One click to play, another to go back', 'Ready-made profiles (Gaming, Work, Low-end PC) and a Game Mode that closes heavy stuff when the game opens.', 'You see the list of changes first. And undo everything with one click.', true],
+  ['testes', 'Tests', '12-testes', 'Real measurements, before and after', 'Disk, processor, memory and internet measured on your PC. Each number comes with what it means.', 'We never show gains that were not measured. No "+87% performance".'],
+  ['privacidade', 'Privacy', '15-privacidade', 'Fewer Windows ads and less tracking', "Advertising ID, activity history, Recall, tips and offers. Turn off what you don't want.", "We don't turn off antivirus, Defender or updates. Those protect you."],
+  ['historico', 'History', '21-voltar-tudo', 'Every tweak can be undone', 'Every change is saved with its previous value. Undo one by one or all at once.', "What can't be undone (like emptying the Recycle Bin), the app warns about and asks first."],
+] : [
   ['raiox', 'Raio-X', '01-raiox', 'Olha o PC e já mostra o que fazer', 'Memória, disco, inicialização, Windows e mais. Cada problema aparece com a solução logo embaixo.', 'Se o PC está bem, o Plumi diz que está bem. Não inventa problema pra você comprar nada.'],
   ['otimizar', 'Otimizar', '19-otimizar-saber-mais', 'Cada ajuste explica o que faz', 'Quando ajuda, quando não faz diferença, o risco e até a chave do registro que muda. Você decide de olhos abertos.', 'Nenhum ajuste promete FPS. Se não vai ajudar no seu PC, a gente avisa pra não mexer.'],
   ['limpeza', 'Limpeza', '07-limpeza', 'Espaço de volta, com a lista antes', 'Temporários, cache, restos de atualização. Você vê o que vai sair e quanto ocupa antes de apagar.', 'Nunca apaga programa, documento ou nada do sistema. E nunca sem mostrar a lista.'],
@@ -201,7 +225,7 @@ const GAL = [
 const tabs = $('.tabs'), gimg = $('.gal img'), gtxt = $('.gal-txt');
 if (tabs && gimg) {
   tabs.innerHTML = '<span class="pill" aria-hidden="true"></span>' + GAL.map(([id, label, , , , , pro], i) => `<button role="tab" id="t-${id}" aria-controls="gal-panel" aria-selected="${i === 0}" data-id="${id}">${label}${pro ? '<span class="pro">PRO</span>' : ''}</button>`).join('');
-  GAL.forEach(([, , img]) => { const im = new Image(); im.src = `img/${img}.jpg`; });
+  GAL.forEach(([, , img]) => { const im = new Image(); im.src = `/img/${img}.jpg`; });
   const pill = $('.pill', tabs);
   const movePill = () => { const b = $('[aria-selected="true"]', tabs); if (!b) return; Object.assign(pill.style, { left: b.offsetLeft + 'px', top: b.offsetTop + 'px', width: b.offsetWidth + 'px', height: b.offsetHeight + 'px' }); };
   movePill(); addEventListener('resize', movePill);
@@ -209,8 +233,8 @@ if (tabs && gimg) {
     const g = GAL.find((x) => x[0] === id); if (!g) return;
     $$('button', tabs).forEach((b) => b.setAttribute('aria-selected', b.dataset.id === id)); movePill();
     if (!reduce) { gimg.classList.add('fade'); gtxt.classList.add('fade'); await new Promise((r) => setTimeout(r, 200)); }
-    gimg.src = `img/${g[2]}.jpg`; gimg.alt = `Tela ${g[1]} do Plumi: ${g[3]}`;
-    gtxt.innerHTML = `<h3>${g[3]}</h3><p>${g[4]}</p><div class="honest"><b>${svg('shield')}Sem enrolação</b>${g[5]}</div>`;
+    gimg.src = `/img/${g[2]}.jpg`; gimg.alt = L(`Tela ${g[1]} do Plumi: ${g[3]}`, `Plumi ${g[1]} screen: ${g[3]}`);
+    gtxt.innerHTML = `<h3>${g[3]}</h3><p>${g[4]}</p><div class="honest"><b>${svg('shield')}${L('Sem enrolação', 'No fluff')}</b>${g[5]}</div>`;
     gimg.classList.remove('fade'); gtxt.classList.remove('fade');
   };
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
@@ -233,7 +257,7 @@ if (rot && !reduce) {
   }, 2600);
 } else rot?.querySelector('span')?.classList.add('on');
 
-const LINES = ['Oi! Bora dar uma olhada?', 'Não prometo FPS. Prometo verdade.', 'Ajuste aqui tem volta!', 'Piu!', 'Antivírus? Fica ligado.', 'Seu PC, suas regras.'];
+const LINES = EN ? ['Hi! Want to take a look?', "I don't promise FPS. I promise the truth.", 'Every tweak here can be undone!', 'Tweet!', 'Antivirus? It stays on.', 'Your PC, your rules.'] : ['Oi! Bora dar uma olhada?', 'Não prometo FPS. Prometo verdade.', 'Ajuste aqui tem volta!', 'Piu!', 'Antivírus? Fica ligado.', 'Seu PC, suas regras.'];
 const mascot = $('.mascot');
 if (mascot) {
   const say = $('.say', mascot); let j = 0;

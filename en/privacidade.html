@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Plumi</title>
+<meta name="description" content="What Plumi stores, what leaves your PC and when. In short: no telemetry, and the internet is only used when you ask.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo-32.png">
+<link rel="stylesheet" href="/css/site.css?v=6e5325fe">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><img src="/img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+  <a class="btn btn-main" href="/en/#baixar" data-download data-win>Download free</a>
+</div></header>
+<main class="wrap doc" id="conteudo">
+  <h1>Privacy</h1>
+  <p class="upd">Updated on December 23, 2026</p>
+
+  <div class="box"><b>Summary:</b> Plumi has no telemetry. What it learns about your PC stays on your PC. The internet is only used when you click something that needs it.</div>
+  <p><small>This is a translation for convenience. If anything differs, the <a href="/privacidade" hreflang="pt-BR">Portuguese version</a> prevails.</small></p>
+
+  <h2>What the app stores on your PC</h2>
+  <ul>
+    <li>The history of your tweaks, with the original value of each one, so you can undo them. It lives in <code>%APPDATA%\Plumi</code>.</li>
+    <li>Your preferences (theme, favorites, overlays) and the results of the tests you ran.</li>
+    <li>Your Pro key, if you activate it, and the authorization the Plumi server returns.</li>
+  </ul>
+  <p>None of this is sent to us. If you uninstall and delete that folder, nothing is left.</p>
+
+  <h2>When the app uses the internet</h2>
+  <p>Only when you ask, and the app tells you first:</p>
+  <ul>
+    <li><b>Internet tests:</b> measure response time and speed using Cloudflare servers. The test download uses 25 MB and is discarded.</li>
+    <li><b>DNS test and switch:</b> asks a few public DNS servers which one answers fastest.</li>
+    <li><b>Overlay ping:</b> if you turn it on, it measures response time while it's on.</li>
+    <li><b>Installing and updating programs:</b> uses winget, from Microsoft itself.</li>
+    <li><b>Activating Pro:</b> sends the key and a PC code to the Plumi server. The code is a scrambled digest of the Windows identification: it can't be turned back into the original and doesn't say who you are. After that, the app checks the key every 7 days when online (Pro keeps working for up to 30 days offline). The server only stores the key number, the PC code and the activation dates, so a key works on one PC at a time.</li>
+    <li><b>Ads (free version only):</b> if you agree, the app downloads the list from the Plumi server. The server only counts "+1 view" and "+1 click" per ad, without knowing who saw it and without storing IPs. To avoid counting the same connection twice on the same day, a scrambled code that can't be turned back into the IP is kept and deleted the next day. Declined? The app only shows the ones built into it.</li>
+  </ul>
+  <p>In these cases, the servers that respond (Cloudflare, DNS providers, Microsoft and the Plumi server, which runs on Cloudflare) see your IP, as with any internet access. The Plumi server doesn't store the IP.</p>
+
+  <h2>"Copy for my AI"</h2>
+  <p>This report goes to your clipboard and only leaves the PC if you paste it somewhere. It never includes your IP, passwords, username, PC name or serial number.</p>
+
+  <h2>This site</h2>
+  <p>No cookies, no analytics tools and nothing loaded from other sites. The only thing the site stores is your light or dark theme choice (and your language choice, if you switch), in your own browser. The company hosting the site may keep technical access logs (such as IP and time) for security, as with any site.</p>
+  <p>The Discord link takes you off the site. Discord's own privacy policy applies there.</p>
+  <p>To show the Windows 10 notice, the site asks your browser for the Windows version. That information stays in your browser and isn't sent anywhere.</p>
+
+  <h2>Buying Pro</h2>
+  <p>Payment is handled by a payment company, which processes card details. We only receive what's needed to send the key and handle refunds: your email and what you bought.</p>
+
+  <h2>Your rights (LGPD)</h2>
+  <p>Under Brazil's data protection law (LGPD), you can ask to see, correct or delete your purchase data. Just write to <span data-contact>the support email (coming here soon)</span>.</p>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="/en/"><img src="/img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+  <nav aria-label="Footer"><a href="/en/">Home</a><a href="/en/pro">Pro</a><a href="/en/termos">Terms</a><a href="/anuncie" hreflang="pt-BR">Advertise (PT)</a><a href="/en/novidades">What's new</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
+</div></footer>
+<script type="module" src="/js/site.js?v=11658180"></script>
+</body>
+</html>
