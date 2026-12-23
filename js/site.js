@@ -2,7 +2,7 @@ const CONFIG = {
   released: false,
   download: '/baixar',
   buyMonth: '',
-  buyLife: '',
+  buyLife: '', buyFamily: '',
   contact: '',
 };
 
@@ -125,7 +125,7 @@ document.addEventListener('click', (e) => {
   }
   const b = e.target.closest('[data-buy]');
   if (b) {
-    const url = b.dataset.buy === 'life' ? CONFIG.buyLife : CONFIG.buyMonth;
+    const url = { life: CONFIG.buyLife, month: CONFIG.buyMonth, family: CONFIG.buyFamily }[b.dataset.buy];
     if (url) { b.href = url; return; }
     e.preventDefault(); toast('A venda do Pro abre depois do beta. Entra no Discord pra saber quando abrir.', true);
   }

@@ -290,14 +290,15 @@ section.block { padding: 120px 0; position: relative; }
 .limits b { display: block; }
 .limits span { color: var(--muted); font-size: 15px; }
 
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+@media (max-width: 1240px) { .plans { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin: 0 auto; } }
 .plan { padding: 32px; display: flex; flex-direction: column; }
 .plan:hover { transform: translateY(-6px); }
 .plan h3 { font-size: 20px; letter-spacing: -.02em; }
 .plan .desc { color: var(--muted); font-size: 15px; margin-top: 6px; min-height: 48px; }
-.price { margin-top: 22px; display: flex; align-items: baseline; gap: 8px; }
-.price b { font: 700 52px/1 var(--font-display); letter-spacing: -.05em; }
-.price span { color: var(--muted); font-size: 14px; }
+.price { margin-top: 22px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price b { font: 700 clamp(36px, 3.2vw, 48px)/1 var(--font-display); letter-spacing: -.04em; white-space: nowrap; }
+.price span { color: var(--muted); font-size: 14px; white-space: nowrap; }
 .plan .sub { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 20px; }
 .plan ul { list-style: none; padding: 0; margin: 26px 0 30px; display: grid; gap: 12px; align-content: start; font-size: 15px; flex: 1; }
 .plan li { display: flex; gap: 10px; }
