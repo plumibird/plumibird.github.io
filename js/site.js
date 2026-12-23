@@ -41,6 +41,7 @@ const P = {
   key: '<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/>',
   gift: '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16"/><path d="M12 9C9 9 7.5 4.5 10 4.5S12 9 12 9zM12 9c3 0 4.5-4.5 2-4.5S12 9 12 9z"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
 };
 const WIN = '<svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>';
@@ -265,4 +266,19 @@ for (const b of $$('.ad-colors [data-color]')) b.addEventListener('click', () =>
   const ad = $('.ad-demo .adx'); if (!ad) return;
   ad.dataset.c = b.dataset.color;
   for (const o of $$('.ad-colors [data-color]')) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); }
+});
+
+const clq = $('#cl-q');
+if (clq) clq.addEventListener('input', () => {
+  const q = clq.value.trim().toLowerCase();
+  let any = false;
+  for (const item of $$('.tl-item')) {
+    let hit = 0;
+    for (const li of $$('.tl-body li', item)) { const ok = !q || li.dataset.q.includes(q); li.hidden = !ok; if (ok) hit++; }
+    const name = item.querySelector('.tl-name').textContent.toLowerCase() + ' ' + item.querySelector('.tl-ver').textContent.toLowerCase();
+    if (q && !hit && name.includes(q)) { for (const li of $$('.tl-body li', item)) li.hidden = false; hit = 1; }
+    item.hidden = !hit; if (hit) any = true;
+    if (q && hit) item.querySelector('details').open = true;
+  }
+  $('#cl-empty').hidden = any;
 });
