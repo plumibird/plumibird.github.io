@@ -26,7 +26,7 @@
   <ul>
     <li>O histórico dos ajustes, com o valor original de cada um, pra você poder desfazer. Fica em <code>%APPDATA%\Plumi</code>.</li>
     <li>Suas preferências (tema, favoritos, sobreposições) e o resultado dos testes que você rodou.</li>
-    <li>A chave do Pro, se você ativar. Ela é conferida no próprio PC, sem internet.</li>
+    <li>A chave do Pro, se você ativar, e a autorização que o servidor do Plumi devolve.</li>
   </ul>
   <p>Nada disso é enviado pra gente. Se você desinstalar e apagar essa pasta, não sobra nada.</p>
 
@@ -37,8 +37,10 @@
     <li><b>Teste e troca de DNS:</b> pergunta a alguns servidores de DNS públicos qual responde mais rápido.</li>
     <li><b>Ping na sobreposição:</b> se você ligar, mede o tempo de resposta enquanto estiver ligada.</li>
     <li><b>Instalar e atualizar programas:</b> usa o winget, da própria Microsoft.</li>
+    <li><b>Ativar o Pro:</b> manda pro servidor do Plumi a chave e um código do PC. O código é um resumo embaralhado da identificação do Windows: não dá pra voltar ao original e não diz quem você é. Depois, o app confere a chave a cada 7 dias quando tem internet (até 30 dias sem internet, o Pro continua). O servidor guarda só o número da chave, o código do PC e as datas da ativação, pra uma chave valer em um PC por vez.</li>
+    <li><b>Anúncios (só no grátis):</b> se você aceitar, o app baixa a lista do servidor do Plumi. O servidor só soma "+1 visto" e "+1 clique" por anúncio, sem saber quem viu. Recusou? O app mostra só os que já vêm dentro dele.</li>
   </ul>
-  <p>Nesses casos, os servidores de quem responde (Cloudflare, provedores de DNS, Microsoft) veem o seu IP, como em qualquer acesso à internet. O Plumi não manda dados do seu PC junto.</p>
+  <p>Nesses casos, os servidores de quem responde (Cloudflare, provedores de DNS, Microsoft e o servidor do Plumi, que roda na Cloudflare) veem o seu IP, como em qualquer acesso à internet. O servidor do Plumi não guarda o IP.</p>
 
   <h2>"Copiar pra minha IA"</h2>
   <p>Esse relatório vai pra sua área de transferência, e só sai do PC se você colar em algum lugar. Ele nunca inclui IP, senha, nome de usuário, nome do PC ou número de série.</p>
