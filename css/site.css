@@ -425,3 +425,7 @@ footer a:hover { color: var(--text); }
 .code code { font: 14px ui-monospace, Consolas, monospace; flex: 1; overflow-x: auto; }
 .code button { font: 600 14px var(--font); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--card); color: var(--text); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (max-width: 860px) { .why, .dl-steps { grid-template-columns: 1fr; } }
+
+.soon { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin: 18px auto 0; padding: 10px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, #E8336E 40%, transparent); background: color-mix(in srgb, #E8336E 9%, transparent); font-size: 15px; }
+.soon b { padding: 2px 10px; border-radius: 999px; background: #B8263A; color: #fff; font-size: 13px; }
+.soon a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

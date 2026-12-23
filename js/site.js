@@ -1,4 +1,5 @@
 const CONFIG = {
+  released: false,
   download: '/baixar',
   buyMonth: '',
   buyLife: '',
@@ -6,6 +7,7 @@ const CONFIG = {
 };
 
 document.documentElement.classList.add('js');
+if (CONFIG.released) for (const el of document.querySelectorAll('[data-soon]')) el.remove();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -107,14 +109,19 @@ if (!reduce && matchMedia('(pointer: fine)').matches) $$('.btn-big').forEach((b)
 });
 
 document.addEventListener('click', (e) => {
-  const fl = e.target.closest('[data-file]'); if (fl) { feathers(fl); toast('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.'); }
+  const fl = e.target.closest('[data-file]');
+  if (fl) {
+    feathers(fl);
+    if (!CONFIG.released) { e.preventDefault(); toast('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', true); }
+    else toast('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.');
+  }
   const c = e.target.closest('[data-copy-text]');
   if (c) { navigator.clipboard?.writeText(c.dataset.copyText).then(() => { c.textContent = 'Copiado'; setTimeout(() => { c.textContent = 'Copiar'; }, 1600); }); }
   const d = e.target.closest('[data-download]');
   if (d) {
     feathers(d);
     if (CONFIG.download) { d.href = CONFIG.download; return; }
-    e.preventDefault(); toast('Piu! O instalador sai junto com o beta. Entra no Discord pra saber primeiro!', true);
+    e.preventDefault(); toast('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', true);
   }
   const b = e.target.closest('[data-buy]');
   if (b) {
