@@ -282,3 +282,28 @@ if (clq) clq.addEventListener('input', () => {
   }
   $('#cl-empty').hidden = any;
 });
+
+const calc = $('.calc');
+if (calc) {
+  const brl = (n) => 'R$ ' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
+  const NAMES = { raiox: 'Raio-X', varredura: 'Varredura', otimizar: 'Otimizar', limpeza: 'Limpeza' };
+  let order = '';
+  const upd = () => {
+    const sel = $$('input[name="sl"]:checked', calc), wk = +($('input[name="wk"]:checked', calc)?.value || 1), ex = $('#ex', calc).checked;
+    const sum = sel.reduce((t, el) => t + +el.dataset.price, 0), all = sel.length === 4;
+    const total = sum * (all ? 0.75 : 1) * (wk === 4 ? 3 : 1) * (ex ? 2 : 1), was = sum * wk * (ex ? 2 : 1);
+    const names = sel.map((el) => NAMES[el.value]).join(', ');
+    $('#t-total').textContent = sel.length ? brl(total) : 'R$ 0';
+    $('#t-was').hidden = !(sel.length && was > total); $('#t-was').textContent = brl(was);
+    $('#t-sub').textContent = sel.length ? `${names} · ${wk === 4 ? '4 semanas' : '1 semana'}${ex ? ' · exclusivo' : ''}` : 'Escolha pelo menos uma tela';
+    $('#t-save').hidden = !(sel.length && was > total); $('#t-save').textContent = `Você economiza ${brl(was - total)}`;
+    $('#t-cta').classList.toggle('off', !sel.length);
+    order = `Oi! Quero anunciar no Plumi.\nTelas: ${names}\nTempo: ${wk === 4 ? '4 semanas' : '1 semana'}\nExclusivo: ${ex ? 'sim' : 'não'}\nTotal pela calculadora: ${brl(total)}`;
+    if (CONFIG.contact) $('#t-cta').href = 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent('Anunciar no Plumi') + '&body=' + encodeURIComponent(order);
+  };
+  calc.addEventListener('change', upd); upd();
+  $('#t-cta').addEventListener('click', (e) => {
+    if (!$$('input[name="sl"]:checked', calc).length) { e.preventDefault(); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(order).catch(() => {});
+  });
+}
