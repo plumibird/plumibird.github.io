@@ -1,5 +1,5 @@
 const CONFIG = {
-  download: '/baixar.html',
+  download: '/baixar',
   buyMonth: '',
   buyLife: '',
   contact: '',
