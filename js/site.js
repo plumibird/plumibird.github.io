@@ -260,3 +260,9 @@ if (matchMedia('(pointer: fine)').matches) $$('.vs, .plan, .never li, .tw, .faq 
   c.classList.add('spot');
   c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`); });
 });
+
+for (const b of $$('.ad-colors [data-color]')) b.addEventListener('click', () => {
+  const ad = $('.ad-demo .adx'); if (!ad) return;
+  ad.dataset.c = b.dataset.color;
+  for (const o of $$('.ad-colors [data-color]')) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); }
+});

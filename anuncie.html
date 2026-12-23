@@ -14,8 +14,8 @@
 <meta property="og:title" content="Anuncie no Plumi">
 <meta property="og:description" content="Um anúncio por vez, na cor da sua marca, pra quem cuida do próprio PC. Sem rastreio.">
 <meta property="og:image" content="img/22-anuncio.jpg">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/adcard.css">
+<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/adcard.css?v=3">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -44,9 +44,10 @@
         <a class="btn btn-ghost btn-big" href="#onde">Ver como aparece</a>
       </div>
       <ul class="reassure">
-        <li data-i="check">Um anúncio por vez</li>
-        <li data-i="check">Você vê a prévia antes</li>
+        <li data-i="check">Um anúncio por tela</li>
+        <li data-i="check">Prévia antes de pagar</li>
         <li data-i="check">Sem rastreio</li>
+        <li data-i="check">A partir de R$ 39</li>
       </ul>
       <div class="ad-demo rv">
         <aside class="adx" data-c="roxo" aria-label="Exemplo de anúncio">
@@ -58,7 +59,8 @@
           </div>
           <span class="adx-cta">Ver oferta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </aside>
-        <div class="ad-colors" aria-hidden="true"><span class="c-rosa"></span><span class="c-roxo on"></span><span class="c-azul"></span><span class="c-verde"></span><span class="c-laranja"></span><span class="c-grafite"></span></div>
+        <p class="ad-caption">Toque numa cor pra ver o anúncio na cara da sua marca</p>
+        <div class="ad-colors" role="group" aria-label="Cores do anúncio"><button type="button" class="c-rosa" data-color="rosa" aria-label="rosa" aria-pressed="false"></button><button type="button" class="c-roxo on" data-color="roxo" aria-label="roxo" aria-pressed="true"></button><button type="button" class="c-azul" data-color="azul" aria-label="azul" aria-pressed="false"></button><button type="button" class="c-verde" data-color="verde" aria-label="verde" aria-pressed="false"></button><button type="button" class="c-laranja" data-color="laranja" aria-label="laranja" aria-pressed="false"></button><button type="button" class="c-grafite" data-color="grafite" aria-label="grafite" aria-pressed="false"></button></div>
       </div>
     </div>
   </section>
@@ -70,7 +72,7 @@
         <h2>Pouco anúncio. Muita atenção.</h2>
         <p>Nada de banner piscando, pop-up ou vídeo que toca sozinho. Um cartão bonito, no momento certo.</p>
       </div>
-      <ul class="never">
+      <ul class="never good">
         <li class="rv"><span class="ic" data-i="spark"></span><div><b>Um anúncio por vez</b><span>Sem dividir a tela com dez outros. Quem vê o seu, vê só o seu.</span></div></li>
         <li class="rv" style="--d:1"><span class="ic" data-i="check"></span><div><b>Na hora certa</b><span>Aparece depois da solução, quando a pessoa acabou de resolver algo e está com calma. Nunca no meio do caminho.</span></div></li>
         <li class="rv" style="--d:2"><span class="ic" data-i="brush"></span><div><b>Na cor da sua marca</b><span>Você escolhe a cor, o ícone, o texto e o botão. E vê a prévia antes de ir ao ar.</span></div></li>
@@ -89,13 +91,13 @@
         <p>Você escolhe em quais telas o anúncio entra. Ele nunca cobre nem empurra o que a pessoa veio fazer.</p>
       </div>
       <div class="stage rv">
-        <div class="shot"><img src="img/22-anuncio.jpg" width="1600" height="1000" alt="Tela Raio-X do Plumi com um anúncio roxo de exemplo depois da seção Agora" loading="lazy"></div>
+        <div class="shot crop"><span class="here" aria-hidden="true">Seu anúncio entra aqui</span><img src="img/22-anuncio.jpg" width="1600" height="1000" alt="Tela Raio-X do Plumi com um anúncio roxo de exemplo depois da seção Agora" loading="lazy"></div>
       </div>
-      <ul class="never slots">
-        <li class="rv"><span class="ic" data-i="gauge"></span><div><b>Raio-X</b><span>A primeira tela que abre. O anúncio fica depois de "Agora", o retrato do PC naquele momento.</span></div></li>
-        <li class="rv" style="--d:1"><span class="ic" data-i="eye"></span><div><b>Varredura</b><span>Logo depois da lista do que resolver, quando a pessoa termina de olhar o PC.</span></div></li>
-        <li class="rv" style="--d:2"><span class="ic" data-i="broom"></span><div><b>Limpeza</b><span>No fim da tela de limpeza, depois de liberar espaço.</span></div></li>
-        <li class="rv" style="--d:3"><span class="ic" data-i="bolt"></span><div><b>Otimizar</b><span>No fim da lista de ajustes de desempenho.</span></div></li>
+      <ul class="never good slots">
+        <li class="rv"><span class="ic" data-i="gauge"></span><div><small class="slot-n">Tela 1</small><b>Raio-X</b><span>A primeira tela que abre. O anúncio fica depois de "Agora", o retrato do PC naquele momento.</span></div></li>
+        <li class="rv" style="--d:1"><span class="ic" data-i="eye"></span><div><small class="slot-n">Tela 2</small><b>Varredura</b><span>Logo depois da lista do que resolver, quando a pessoa termina de olhar o PC.</span></div></li>
+        <li class="rv" style="--d:2"><span class="ic" data-i="broom"></span><div><small class="slot-n">Tela 3</small><b>Limpeza</b><span>No fim da tela de limpeza, depois de liberar espaço.</span></div></li>
+        <li class="rv" style="--d:3"><span class="ic" data-i="bolt"></span><div><small class="slot-n">Tela 4</small><b>Otimizar</b><span>No fim da lista de ajustes de desempenho.</span></div></li>
       </ul>
     </div>
   </section>
@@ -109,24 +111,30 @@
       </div>
       <div class="plans two">
         <div class="plan rv">
+          <span class="plan-ic" data-i="clock"></span>
           <h3>1 semana</h3>
-          <p class="desc">Pra testar o espaço.</p>
-          <div class="price"><b>R$ 39</b><span>por semana</span></div>
-          <p class="sub">7 dias no ar, nas telas que você escolher.</p>
-          <ul><li data-i="check">Cor, ícone, texto e botão seus</li><li data-i="check">Prévia antes de ir ao ar</li><li data-i="check">Relatório com vistos e cliques</li></ul>
-          <a class="btn btn-ghost" href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-contact>Quero 1 semana</a>
+          <p class="desc">Pra testar o espaço sem compromisso.</p>
+          <div class="price"><b>R$ 39</b><span>7 dias</span></div>
+          <p class="sub">Uns R$ 5,57 por dia no ar.</p>
+          <ul><li data-i="check">Nas telas que você escolher</li><li data-i="check">Cor, ícone, texto e botão seus</li><li data-i="check">Prévia antes de ir ao ar</li><li data-i="check">Números de vistos e cliques no fim</li></ul>
+          <a class="btn btn-ghost" href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-contact>Quero testar 1 semana</a>
         </div>
         <div class="plan best rv" style="--d:1">
-          <span class="tag">Melhor valor</span>
+          <span class="tag" data-i="spark">Melhor valor</span>
+          <span class="plan-ic" data-i="gift"></span>
           <h3>4 semanas</h3>
-          <p class="desc">Pra ser lembrado.</p>
-          <div class="price"><b>R$ 119</b><span>4 semanas</span></div>
-          <p class="sub">Sai R$ 29,75 por semana.</p>
-          <ul><li data-i="check">Tudo da semana</li><li data-i="check">Pode trocar o texto 1 vez por semana</li><li data-i="check">Relatório toda semana</li></ul>
+          <p class="desc">Pra ser lembrado. Quem vê de novo, clica.</p>
+          <div class="price"><b>R$ 119</b><s>R$ 156</s><span>28 dias</span></div>
+          <p class="sub">Sai R$ 29,75 por semana: uma semana quase de graça.</p>
+          <ul><li data-i="check">Tudo do plano de 1 semana</li><li data-i="check">Troca o texto 1 vez por semana</li><li data-i="check">Números toda semana</li><li data-i="check">Preço de beta mantido na renovação</li></ul>
           <a class="btn btn-main" href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-contact>Quero 4 semanas</a>
         </div>
       </div>
-      <p class="fine rv">Quando entrar mais gente, o preço sobe. Quem anunciar no beta mantém o preço de beta na renovação.</p>
+      <div class="guarantee rv">
+        <span class="ic" data-i="shield"></span>
+        <div><b>Não foi ao ar? Devolvemos tudo.</b> <span>Se cancelar depois que entrou, devolvemos o valor dos dias que faltam.</span></div>
+      </div>
+      <p class="fine rv">Preço de beta: quando o Plumi crescer, o preço sobe. Quem entra agora renova pelo preço de hoje.</p>
     </div>
   </section>
 
@@ -137,9 +145,23 @@
         <h2>A gente confere cada anúncio.</h2>
         <p>Quem usa o Plumi confia no que aparece nele. Por isso nem todo anúncio entra.</p>
       </div>
-      <div class="rules rv">
-        <div class="panel-ish"><h3><span data-i="check"></span>Entra</h3><ul><li>Lojas de peças, periféricos e jogos</li><li>Cursos, serviços e ferramentas de tecnologia</li><li>Criadores de conteúdo e comunidades</li><li>Produtos que a gente usaria</li></ul></div>
-        <div class="panel-ish"><h3><span data-i="x"></span>Não entra</h3><ul><li>Apostas, cassino e "renda fácil"</li><li>Otimizador milagroso ou "+300 FPS"</li><li>Link que baixa programa direto</li><li>Conteúdo adulto, golpe ou cripto duvidosa</li></ul></div>
+      <div class="versus rules">
+        <div class="vs good rv">
+          <h3>Entra</h3>
+          <ul>
+            <li data-i="check"><div><b>Lojas de peças, periféricos e jogos</b><span>Quem monta e cuida do PC é o seu cliente.</span></div></li>
+            <li data-i="check"><div><b>Cursos, serviços e ferramentas</b><span>Coisas de tecnologia que ajudam de verdade.</span></div></li>
+            <li data-i="check"><div><b>Criadores e comunidades</b><span>Canal, servidor, newsletter sobre PC e jogos.</span></div></li>
+          </ul>
+        </div>
+        <div class="vs bad rv" style="--d:1">
+          <h3>Não entra</h3>
+          <ul>
+            <li data-i="x"><div><b>Apostas, cassino e "renda fácil"</b><span>Nem no beta, nem depois.</span></div></li>
+            <li data-i="x"><div><b>Otimizador milagroso, "+300 FPS"</b><span>A gente não promete FPS, e o anúncio também não.</span></div></li>
+            <li data-i="x"><div><b>Golpe, adulto, cripto duvidosa</b><span>Nem link que baixa programa direto.</span></div></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -183,7 +205,7 @@
     <div class="wrap rv">
       <img class="logo" src="img/logo-256.png" alt="" width="88" height="88">
       <h2>Vamos colocar sua marca <span class="grad-text">no Plumi?</span></h2>
-      <p>Chama no Discord. A gente responde e monta a prévia com você.</p>
+      <p>Chama no Discord: a gente responde, ajuda a escrever e manda a prévia antes de você pagar qualquer coisa.</p>
       <div class="cta-row" style="margin-top:32px"><a class="btn btn-main btn-big" href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-contact>Quero anunciar</a></div>
     </div>
   </section>
@@ -196,6 +218,6 @@
     <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord</a></nav>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
+<script type="module" src="js/site.js?v=3"></script>
 </body>
 </html>
