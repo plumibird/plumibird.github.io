@@ -7,6 +7,7 @@ const CONFIG = {
 };
 
 document.documentElement.classList.add('js');
+if (CONFIG.contact) for (const el of document.querySelectorAll('[data-contact]')) { el.href = 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent('Anunciar no Plumi'); el.removeAttribute('target'); }
 if (CONFIG.released) for (const el of document.querySelectorAll('[data-soon]')) el.remove();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
