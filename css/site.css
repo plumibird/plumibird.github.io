@@ -107,7 +107,7 @@ p { margin: 0; }
 @media (max-width: 900px) { .top nav { display: none; } .theme { margin-left: auto; } }
 main { padding-top: 76px; }
 
-.hero { position: relative; padding: 84px 0 40px; text-align: center; }
+.hero { position: relative; margin-top: -76px; padding: 160px 0 40px; text-align: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--card);
   padding: 6px 14px 6px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
 .eyebrow .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; color: #fff; }
@@ -488,7 +488,7 @@ footer a:hover { color: var(--text); }
 .rules .vs h3 { display: flex; align-items: center; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .here { animation: none; } }
 .rules .vs.bad b { text-decoration: none; }
-@media (min-width: 1241px) { .plans:not(.two) .price { min-height: 82px; align-content: flex-start; } .plans:not(.two) .sub { min-height: 40px; } }
+@media (min-width: 1241px) { .plans:not(.two):not(.three) .price { min-height: 82px; align-content: flex-start; } .plans:not(.two):not(.three) .sub { min-height: 40px; } }
 .news-page { padding: 150px 0 120px; max-width: 1080px; }
 .np-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
 .np-head h1 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.045em; line-height: 1; margin-top: 16px; }
@@ -607,3 +607,12 @@ footer a:hover { color: var(--text); }
 .mh-all .i { width: 18px; height: 18px; }
 @media (max-width: 1000px) { .bento { grid-template-columns: 1fr 1fr; } .bt-wide { flex-direction: column; align-items: stretch; } .bt-wide .bt-copy { flex: none; } }
 @media (max-width: 680px) { .bento { grid-template-columns: 1fr; } .bt-wide { grid-column: auto; } .ov { justify-self: stretch; width: auto; } .md { grid-template-columns: 90px 1fr 48px; } }
+.plans.three { grid-template-columns: repeat(3, 1fr); max-width: 1080px; margin: 0 auto; }
+@media (max-width: 1000px) { .plans.three { grid-template-columns: 1fr; max-width: 480px; } }
+.fmt { display: grid; gap: 28px; max-width: 900px; margin: 0 auto; }
+.fmt-item { display: grid; gap: 12px; }
+.fmt-label { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.fmt-label b { font-size: 18px; display: inline-flex; align-items: center; gap: 8px; }
+.fmt-label span { color: var(--muted); font-size: 15px; }
+.fmt .adx { margin: 0; }
+.fmt .adx-cta { cursor: default; }
