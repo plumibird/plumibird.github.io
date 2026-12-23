@@ -194,7 +194,7 @@ const GAL = [
   ['perfis', 'Modo Jogo', '04-perfis', 'Um clique pra jogar, outro pra voltar', 'Perfis prontos (Jogar, Trabalhar, PC fraco) e Modo Jogo que fecha o que pesa quando o jogo abre.', 'Você vê a lista do que muda antes. E volta tudo com um clique.', true],
   ['testes', 'Testes', '12-testes', 'Medidas de verdade, antes e depois', 'Disco, processador, memória e internet medidos no seu PC. O número vem com o que ele quer dizer.', 'Não mostramos ganho que não foi medido. Sem "+87% de desempenho".'],
   ['privacidade', 'Privacidade', '15-privacidade', 'Menos propaganda e rastreio do Windows', 'ID de anúncio, histórico de atividade, Recall, dicas e ofertas. Desliga o que você não quer.', 'Não desligamos antivírus, Defender nem atualização. Isso protege você.'],
-  ['historico', 'Histórico', '21-voltar-tudo', 'Tudo tem volta', 'Cada mudança fica guardada com o valor de antes. Desfaz uma por uma ou tudo de uma vez.', 'O que não tem volta (como esvaziar a Lixeira), o app avisa e pergunta antes.'],
+  ['historico', 'Histórico', '21-voltar-tudo', 'Ajuste tem volta', 'Cada mudança fica guardada com o valor de antes. Desfaz uma por uma ou tudo de uma vez.', 'O que não tem volta (como esvaziar a Lixeira), o app avisa e pergunta antes.'],
 ];
 const tabs = $('.tabs'), gimg = $('.gal img'), gtxt = $('.gal-txt');
 if (tabs && gimg) {
@@ -231,7 +231,7 @@ if (rot && !reduce) {
   }, 2600);
 } else rot?.querySelector('span')?.classList.add('on');
 
-const LINES = ['Oi! Bora dar uma olhada?', 'Não prometo FPS. Prometo verdade.', 'Tudo aqui tem volta!', 'Piu!', 'Antivírus? Fica ligado.', 'Seu PC, suas regras.'];
+const LINES = ['Oi! Bora dar uma olhada?', 'Não prometo FPS. Prometo verdade.', 'Ajuste aqui tem volta!', 'Piu!', 'Antivírus? Fica ligado.', 'Seu PC, suas regras.'];
 const mascot = $('.mascot');
 if (mascot) {
   const say = $('.say', mascot); let j = 0;
