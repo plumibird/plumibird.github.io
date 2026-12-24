@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/logo-32.png">
-<link rel="stylesheet" href="/css/site.css?v=cb7aba30">
+<link rel="stylesheet" href="/css/site.css?v=23461ecd">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -42,6 +42,8 @@
     <li><b>Installing and updating programs:</b> uses winget, from Microsoft itself.</li>
     <li><b>Activating Pro:</b> sends the key and a PC code to the Plumi server. The code is a scrambled digest of the Windows identification: it can't be turned back into the original and doesn't say who you are. After that, the app checks the key every 7 days when online (Pro keeps working for up to 30 days offline). The server only stores the key number, the PC code and the activation dates, so a key works on one PC at a time.</li>
     <li><b>Ads (free version only):</b> if you agree, the app downloads the list from the Plumi server. The server only counts "+1 view" and "+1 click" per ad, without knowing who saw it and without storing IPs. To avoid counting the same connection twice on the same day, a scrambled code that can't be turned back into the IP is kept and deleted the next day. Declined? The app only shows the ones built into it.</li>
+    <li><b>Cloud profile (optional):</b> if you turn it on in Profile, the app sends the Plumi server the PC code, your nickname, the chosen picture (one of the bird faces), your achievements and app numbers (scans, space freed, tweaks). Nothing from Windows, your files or who you are. It keeps your profile and gives badges. Turn it off anytime in Profile and everything is deleted from the server.</li>
+    <li><b>Public profile (Pro, optional):</b> if you pick an @ and make it public, anyone with the link sees your nickname, picture, badges, achievements and those numbers. The page is not shown in search engines. Profiles with offensive nicknames may be hidden by the team.</li>
   </ul>
   <p>In these cases, the servers that respond (Cloudflare, DNS providers, Microsoft and the Plumi server, which runs on Cloudflare) see your IP, as with any internet access. The Plumi server doesn't store the IP.</p>
 
@@ -63,6 +65,6 @@
   <a class="brand" href="/en/"><img src="/img/logo-128.png" alt="" width="28" height="28">Plumi</a>
   <nav aria-label="Footer"><a href="/en/">Home</a><a href="/en/pro">Pro</a><a href="/en/termos">Terms</a><a href="/anuncie" hreflang="pt-BR">Advertise (PT)</a><a href="/en/novidades">What's new</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
 </div></footer>
-<script type="module" src="/js/site.js?v=9196f046"></script>
+<script type="module" src="/js/site.js?v=d9a04bbe"></script>
 </body>
 </html>

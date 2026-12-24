@@ -367,3 +367,21 @@ function betaAsk(href) {
 }
 
 $$('.faq details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) feathers(d.querySelector('summary .i') || d.querySelector('summary'), 7); }));
+const faqCalm = matchMedia('(prefers-reduced-motion: reduce)');
+$$('.faq details').forEach((d) => {
+  const s = d.querySelector('summary'); let anim = null;
+  s.addEventListener('click', (e) => {
+    if (faqCalm.matches) return;
+    e.preventDefault();
+    const closing = d.open && !d.classList.contains('faq-closing');
+    const from = d.offsetHeight;
+    if (anim) anim.cancel();
+    d.classList.toggle('faq-closing', closing);
+    if (!closing) d.open = true;
+    const to = closing ? s.offsetHeight : d.scrollHeight;
+    d.style.overflow = 'hidden';
+    anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: closing ? 380 : 520, easing: closing ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.22,1.2,.36,1)' });
+    anim.onfinish = () => { anim = null; d.style.overflow = ''; if (closing) { d.open = false; d.classList.toggle('faq-closing', false); } };
+    anim.oncancel = () => { d.style.overflow = ''; };
+  });
+});
