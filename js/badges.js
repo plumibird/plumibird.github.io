@@ -34,12 +34,20 @@ export const BADGE_ART = {
 };
 export const badgeSvg = (id) => `<svg class="badge-art" viewBox="0 0 32 32" aria-hidden="true">${BADGE_ART[id] || BADGE_ART.clean}</svg>`;
 
-const HEART = { sub1: ['#F0A774', '#B8622C'], sub3: ['#E8EDF4', '#8E9BB0'], sub6: ['#FFD95A', '#E59A00'], sub12: ['#9FF0FF', '#5B7CFF'] };
+const HEART = { sub1: ['#F0A774', '#B8622C'], sub3: ['#F4F7FB', '#8E9BB0'], sub6: ['#FFD95A', '#E59A00'], sub12: ['#B9F6FF', '#7B5CFF'] };
 const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
 export const INS_ICON = {
   founder: () => BADGE_ART.founder,
   beta: () => `<path d="M16 4C10.5 4 6.5 11 6.5 18c0 5.8 4.2 10 9.5 10s9.5-4.2 9.5-10C25.5 11 21.5 4 16 4Z" fill="#FFE3F1" stroke="#FF5EBF" stroke-width="2"/><path d="M7 16.5l3.4-2.6 3 2.8 3-2.8 3 2.8 3-2.8 3.6 2.6" fill="none" stroke="#FF5EBF" stroke-width="2" stroke-linejoin="round"/>` + bird(16.5, 9.5, 4.6, '#FF5EBF'),
-  sub: (c) => { const [a, b] = HEART[c] || HEART.sub1; return grad('h-' + c, a, b) + `<path d="M16 28S4 20.6 4 12.3C4 8.2 7.1 5 10.9 5c2.3 0 4.2 1.2 5.1 2.9C16.9 6.2 18.8 5 21.1 5 24.9 5 28 8.2 28 12.3 28 20.6 16 28 16 28Z" fill="url(#h-${c})"/><path d="M8.5 11.5c.4-2 1.8-3.2 3.6-3.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/>` + (c === 'sub12' ? sparkle(26, 5.5, 4, '#fff') : ''); },
+  sub: (c) => {
+    const [a, b] = HEART[c] || HEART.sub1, n = { sub1: 0, sub3: 1, sub6: 2, sub12: 3 }[c] ?? 0, id = 'h-' + c;
+    const heart = (t) => `<g transform="${t}"><path d="M16 28S4 20.6 4 12.3C4 8.2 7.1 5 10.9 5c2.3 0 4.2 1.2 5.1 2.9C16.9 6.2 18.8 5 21.1 5 24.9 5 28 8.2 28 12.3 28 20.6 16 28 16 28Z" fill="url(#${id})"${n ? ` stroke="${b}" stroke-width="${n > 2 ? 1.4 : 1}"` : ''}/><path d="M8.5 11.5c.4-2 1.8-3.2 3.6-3.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".75"/>${n > 2 ? '<path d="M16 9.5l3.2 4-3.2 7.5-3.2-7.5Z" fill="#fff" opacity=".45"/>' : ''}</g>`;
+    const wing = (side) => `<g${side < 0 ? ' transform="matrix(-1 0 0 1 32 0)"' : ''}><path d="M21.5 15.5C23 9.5 27 6.2 31 5.6c-.3 1.6-1 2.9-1.9 3.9 1 .1 1.6.5 1.8 1.1-1 .9-2.1 1.5-3.2 1.9.8.3 1.3.7 1.4 1.3-2.4 2-5 2.6-7.6 1.7Z" fill="url(#${id})" stroke="${b}" stroke-width=".9" stroke-linejoin="round"/><path d="M23.5 13.6c1.6-.6 3.3-1.6 4.8-3M23.2 15.2c1.6-.1 3.2-.6 4.8-1.6" stroke="${b}" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+    if (n === 0) return grad(id, a, b) + heart('');
+    if (n === 1) return grad(id, a, b) + heart('') + sparkle(26, 5.5, 3.4, '#B5C1D4');
+    if (n === 2) return grad(id, a, b) + wing(-1) + wing(1) + heart('translate(4 3.6) scale(.75)') + sparkle(26.5, 4.5, 3.4, '#FFC21A');
+    return grad(id, a, b) + wing(-1) + wing(1) + heart('translate(4 4.4) scale(.75)') + '<path d="M11 4.2l2 2.2 3-3.4 3 3.4 2-2.2-.6 4.3h-8.8Z" fill="#FFD95A" stroke="#E59A00" stroke-width=".8" stroke-linejoin="round"/>' + sparkle(27, 6, 3.4, '#5FD8FF') + sparkle(5, 25, 2.6, '#A58BFF');
+  },
   life: () => grad('h-life', '#FF8AD6', '#8F6BFF') + `<path d="M5 16c0-3.4 2.4-5.8 5.4-5.8 4.6 0 6.6 11.6 11.2 11.6 3 0 5.4-2.4 5.4-5.8s-2.4-5.8-5.4-5.8c-4.6 0-6.6 11.6-11.2 11.6C7.4 21.8 5 19.4 5 16Z" fill="none" stroke="url(#h-life)" stroke-width="4.2"/>` + sparkle(26.5, 6, 3.2, '#FFC21A'),
   lenda: () => `<path d="M4.5 23.5L3 9.5l7 5.5L16 5l6 10 7-5.5-1.5 14Z" fill="#FFC21A" stroke="#E59A00" stroke-width="1.4" stroke-linejoin="round"/><rect x="4.5" y="23.5" width="23" height="4" rx="1.6" fill="#E59A00"/><circle cx="16" cy="17.5" r="2.4" fill="#FF5EBF"/><circle cx="9.5" cy="19" r="1.6" fill="#3D8BFF"/><circle cx="22.5" cy="19" r="1.6" fill="#22C383"/>`,
   veterano: () => `<path d="M10 3h5l-2.5 9ZM17 3h5l-3 9Z" fill="#FF5E7E"/><circle cx="16" cy="19.5" r="9" fill="#3D8BFF"/><circle cx="16" cy="19.5" r="6.6" fill="#8FD3FF"/><path d="M16 14.6l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4Z" fill="#fff"/>`,
