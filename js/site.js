@@ -3,13 +3,13 @@ const CONFIG = {
   download: '/baixar',
   buyMonth: '',
   buyLife: '', buyFamily: '',
+  buy: 'https://discord.gg/AX8AQD9GdT',
   contact: '',
 };
 
 document.documentElement.classList.add('js');
 const EN = document.documentElement.lang.startsWith('en');
 const L = (pt, en) => (EN ? en : pt);
-// Idioma: /en/x <-> /x. Sem escolha salva, quem não usa português cai uma vez na versão em inglês.
 const PT_ONLY = ['/anuncie'];
 const enPath = (p) => (PT_ONLY.includes(p.replace(/\.html$/, '')) ? '/en/' : '/en' + (p === '/' ? '/' : p));
 const ptPath = (p) => p.replace(/^\/en(\/|$)/, '/');
@@ -127,8 +127,9 @@ document.addEventListener('click', (e) => {
   const fl = e.target.closest('[data-file]');
   if (fl) {
     feathers(fl);
-    if (!CONFIG.released) { e.preventDefault(); toast(SOON, true); }
-    else toast(L('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.', 'Tweet! Downloading. If Windows shows a warning, just follow the steps below.'));
+    e.preventDefault();
+    if (!CONFIG.released) toast(SOON, true);
+    else betaAsk(fl.href);
   }
   const c = e.target.closest('[data-copy-text]');
   if (c) { navigator.clipboard?.writeText(c.dataset.copyText).then(() => { c.textContent = L('Copiado', 'Copied'); setTimeout(() => { c.textContent = L('Copiar', 'Copy'); }, 1600); }); }
@@ -142,6 +143,7 @@ document.addEventListener('click', (e) => {
   if (b) {
     const url = { life: CONFIG.buyLife, month: CONFIG.buyMonth, family: CONFIG.buyFamily }[b.dataset.buy];
     if (url) { b.href = url; return; }
+    if (CONFIG.buy) { b.href = CONFIG.buy; b.target = '_blank'; b.rel = 'noopener'; toast(L('Abrindo o Discord. Lá, abra um ticket pra comprar.', 'Opening Discord. Open a ticket there to buy.')); return; }
     e.preventDefault(); toast(L('A venda do Pro abre depois do beta. Entra no Discord pra saber quando abrir.', 'Pro sales open after the beta. Join the Discord to know when.'), true);
   }
 });
@@ -331,3 +333,37 @@ if (calc) {
     if (navigator.clipboard) navigator.clipboard.writeText(order).catch(() => {});
   });
 }
+
+function betaAsk(href) {
+  const T = EN ? '/en/termos' : '/termos', P = EN ? '/en/privacidade' : '/privacidade';
+  let d = $('#beta-ask');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'beta-ask'; d.className = 'ask'; d.setAttribute('aria-labelledby', 'ask-t');
+    d.innerHTML = `<form method="dialog">
+      <span class="ask-tag">${L('Versão beta', 'Beta version')}</span>
+      <h2 id="ask-t">${L('Antes de baixar', 'Before you download')}</h2>
+      <ul>
+        <li>${L('O Plumi está em <b>beta</b>: ainda pode ter erro. Cada ajuste mostra o risco e tem volta, mas quem decide o que aplicar é você.', 'Plumi is in <b>beta</b>: there may still be bugs. Every change shows its risk and can be undone, but you decide what to apply.')}</li>
+        <li>${L('O app é oferecido como está, sem garantia. Antes de ajuste sensível, aceite o ponto de restauração que o app oferece e guarde cópia dos seus arquivos importantes.', 'The app is provided as is, with no warranty. Before a sensitive change, accept the restore point the app offers and keep a backup of your important files.')}</li>
+        <li>${L('Baixe só por este site. Cópia de outro lugar pode vir alterada e não é do Plumi.', 'Only download from this site. Copies from anywhere else may be modified and are not Plumi.')}</li>
+      </ul>
+      <label class="ask-ok"><input type="checkbox" id="ask-agree"><span>${L(`Li e aceito os <a href="${T}" target="_blank">Termos de uso</a> e a <a href="${P}" target="_blank">Privacidade</a>.`, `I have read and accept the <a href="${T}" target="_blank">Terms of use</a> and the <a href="${P}" target="_blank">Privacy policy</a>.`)}</span></label>
+      <div class="ask-row"><button class="btn btn-main" value="ok" id="ask-go" disabled>${L('Baixar o Plumi', 'Download Plumi')}</button><button class="btn btn-ghost" value="no">${L('Agora não', 'Not now')}</button></div>
+    </form>`;
+    document.body.append(d);
+    $$('.btn', d).forEach((b) => b.insertAdjacentHTML('afterbegin', '<span class="bg" aria-hidden="true"></span>'));
+    $('#ask-agree', d).addEventListener('change', (e) => { $('#ask-go', d).disabled = !e.target.checked; });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close('no'); });
+    d.addEventListener('close', () => {
+      if (d.returnValue !== 'ok') return;
+      try { localStorage.setItem('fb-terms', '2026-12-23'); } catch {}
+      location.href = d.dataset.href;
+      toast(L('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.', 'Tweet! Downloading. If Windows shows a warning, just follow the steps below.'));
+    });
+  }
+  d.dataset.href = href; d.returnValue = '';
+  $('#ask-agree', d).checked = false; $('#ask-go', d).disabled = true;
+  d.showModal();
+}
+
+$$('.faq details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) feathers(d.querySelector('summary .i') || d.querySelector('summary'), 7); }));
