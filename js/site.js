@@ -117,6 +117,11 @@ $$('.btn').forEach((b, i) => {
   if (b.matches('[data-download], [data-file]')) b.insertAdjacentHTML('afterbegin', `<img class="peek" src="/img/logo-128.png" alt=""><span class="piu" aria-hidden="true">${PIU[i % PIU.length]}</span>`);
 });
 
+if (!reduce && matchMedia('(pointer: fine)').matches) $$('.btn-big').forEach((b) => {
+  b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px, ${(e.clientY - r.top - r.height / 2) * .22}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
 document.addEventListener('click', (e) => {
   const SOON = L('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', 'Tweet! Downloads open with the 0.1.0 beta launch. Join the Discord to hear first!');
   const fl = e.target.closest('[data-file]');

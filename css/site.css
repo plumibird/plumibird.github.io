@@ -713,3 +713,4 @@ dialog.ask ul b { color: var(--text); }
 .plan .price-2 b { font-size: .8em; }
 @media (max-width: 480px) { .top .theme.dc { display: none; } }
 .bt-ic { width: 28px; height: 28px; background: none; color: var(--accent); box-shadow: none; }
+.btn-big { transition: transform .35s cubic-bezier(.34,1.56,.64,1), color .15s ease; }
