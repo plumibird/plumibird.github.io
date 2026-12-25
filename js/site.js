@@ -227,7 +227,8 @@ const GAL = EN ? [
 const tabs = $('.tabs'), gimg = $('.gal img'), gtxt = $('.gal-txt');
 if (tabs && gimg) {
   tabs.innerHTML = '<span class="pill" aria-hidden="true"></span>' + GAL.map(([id, label, , , , , pro], i) => `<button role="tab" id="t-${id}" aria-controls="gal-panel" aria-selected="${i === 0}" data-id="${id}">${label}${pro ? '<span class="pro">PRO</span>' : ''}</button>`).join('');
-  GAL.forEach(([, , img]) => { const im = new Image(); im.src = `/img/${img}.jpg`; });
+  const shotDir = EN ? '/img/en/' : '/img/';
+  GAL.forEach(([, , img]) => { const im = new Image(); im.src = `${shotDir}${img}.jpg`; });
   const pill = $('.pill', tabs);
   const movePill = () => { const b = $('[aria-selected="true"]', tabs); if (!b) return; Object.assign(pill.style, { left: b.offsetLeft + 'px', top: b.offsetTop + 'px', width: b.offsetWidth + 'px', height: b.offsetHeight + 'px' }); };
   movePill(); addEventListener('resize', movePill);
@@ -235,7 +236,7 @@ if (tabs && gimg) {
     const g = GAL.find((x) => x[0] === id); if (!g) return;
     $$('button', tabs).forEach((b) => b.setAttribute('aria-selected', b.dataset.id === id)); movePill();
     if (!reduce) { gimg.classList.add('fade'); gtxt.classList.add('fade'); await new Promise((r) => setTimeout(r, 200)); }
-    gimg.src = `/img/${g[2]}.jpg`; gimg.alt = L(`Tela ${g[1]} do Plumi: ${g[3]}`, `Plumi ${g[1]} screen: ${g[3]}`);
+    gimg.src = `${shotDir}${g[2]}.jpg`; gimg.alt = L(`Tela ${g[1]} do Plumi: ${g[3]}`, `Plumi ${g[1]} screen: ${g[3]}`);
     gtxt.innerHTML = `<h3>${g[3]}</h3><p>${g[4]}</p><div class="honest"><b>${svg('shield')}${L('Sem enrolação', 'No fluff')}</b>${g[5]}</div>`;
     gimg.classList.remove('fade'); gtxt.classList.remove('fade');
   };

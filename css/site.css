@@ -460,7 +460,7 @@ footer a:hover { color: var(--text); }
 .slot-n { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 .shot.crop { position: relative; }
 .shot.crop img { width: 100%; aspect-ratio: 16 / 7.2; object-fit: cover; object-position: 50% 100%; }
-.here { position: absolute; z-index: 2; left: 50%; bottom: 23%; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--btn-text); background: var(--btn); padding: 7px 14px; border-radius: 999px; box-shadow: var(--shadow-big); white-space: nowrap; animation: bob 2.4s ease-in-out infinite; }
+.here { position: absolute; z-index: 2; left: 50%; bottom: 32%; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--btn-text); background: var(--btn); padding: 7px 14px; border-radius: 999px; box-shadow: var(--shadow-big); white-space: nowrap; animation: bob 2.4s ease-in-out infinite; }
 .here::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
 @keyframes bob { 50% { translate: 0 -5px; } }
 .ad-caption { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
