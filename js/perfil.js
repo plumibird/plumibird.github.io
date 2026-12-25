@@ -10,8 +10,8 @@ const AVA_TINT = [['classico', 'Rosa', ''], ['sol', 'Pôr do sol', 'hue-rotate(2
 const ACCENTS = [['rosa', 'Rosa', '#FF5EBF'], ['laranja', 'Pôr do sol', '#FF7A2E'], ['roxo', 'Roxo', '#8F6BFF'], ['verde', 'Verde', '#22C383'], ['azul', 'Azul', '#3D8BFF']];
 document.documentElement.classList.add('js');
 const EN = !/^pt/i.test(navigator.language || 'pt');
-const T = EN ? { lvl: 'Level', info: 'Info', noAch: 'No achievements yet.', since: 'Using Plumi since', ins: 'Badges', ach: 'Achievements', scans: 'scans', weeks: 'weeks in a row', freed: 'freed', applies: 'tweaks', none: 'No badges yet.', nf: 'Profile not found', nfT: 'This profile does not exist or is not public.', off: 'Could not load the profile. Try again in a bit.', cta: 'Want yours? Get Plumi', copy: 'Copy link', copied: 'Link copied', life: 'Lifetime supporter', lifeD: 'Has Plumi Pro forever.', months: (n) => `Supporter · ${n} month${n === 1 ? '' : 's'}`, sub: 'Supporter' }
-  : { lvl: 'Nível', info: 'Informações', noAch: 'Nenhuma conquista ainda.', since: 'Usa o Plumi desde', ins: 'Insígnias', ach: 'Conquistas', scans: 'varreduras', weeks: 'semanas seguidas', freed: 'liberados', applies: 'ajustes', none: 'Sem insígnias ainda.', nf: 'Perfil não encontrado', nfT: 'Esse perfil não existe ou não está público.', off: 'Não deu pra carregar o perfil. Tente de novo daqui a pouco.', cta: 'Quer o seu? Baixe o Plumi', copy: 'Copiar link', copied: 'Link copiado', life: 'Apoiador vitalício', lifeD: 'Tem o Plumi Pro pra sempre.', months: (n) => `Apoiador · ${n} ${n === 1 ? 'mês' : 'meses'}`, sub: 'Apoiador' };
+const T = EN ? { lvl: 'Level', info: 'Numbers', of: 'of', hint: 'Point at one or tap it to see what it is.', noAch: 'No achievements yet.', since: 'using Plumi since', ins: 'Badges', ach: 'Achievements', scans: 'scans', weeks: 'weeks in a row', freed: 'freed', applies: 'tweaks', none: 'No badges yet.', nf: 'Profile not found', nfT: 'This profile does not exist or is not public.', off: 'Could not load the profile. Try again in a bit.', cta: 'Want yours? Get Plumi', copy: 'Copy link', copied: 'Link copied', life: 'Lifetime supporter', lifeD: 'Has Plumi Pro forever.', months: (n) => `Supporter · ${n} month${n === 1 ? '' : 's'}`, sub: 'Supporter' }
+  : { lvl: 'Nível', info: 'Números', of: 'de', hint: 'Passe o mouse ou toque pra ver o que é.', noAch: 'Nenhuma conquista ainda.', since: 'usa o Plumi desde', ins: 'Insígnias', ach: 'Conquistas', scans: 'varreduras', weeks: 'semanas seguidas', freed: 'liberados', applies: 'ajustes', none: 'Sem insígnias ainda.', nf: 'Perfil não encontrado', nfT: 'Esse perfil não existe ou não está público.', off: 'Não deu pra carregar o perfil. Tente de novo daqui a pouco.', cta: 'Quer o seu? Baixe o Plumi', copy: 'Copiar link', copied: 'Link copiado', life: 'Apoiador vitalício', lifeD: 'Tem o Plumi Pro pra sempre.', months: (n) => `Apoiador · ${n} ${n === 1 ? 'mês' : 'meses'}`, sub: 'Apoiador' };
 if (EN) { const f = document.getElementById('pp-foot'); f.querySelector('.pp-made').textContent = 'Made with Plumi · the Windows optimizer that tells the truth'; f.querySelector('#pp-copy span').textContent = 'Copy link'; const g = f.querySelector('.pp-get'); g.lastChild.textContent = 'Get it free'; g.querySelector('.piu').textContent = 'Tweet! Take me?'; }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const word = (v) => (typeof v === 'string' && /^[a-z]{1,16}$/.test(v) ? v : '');
@@ -34,36 +34,39 @@ function view(p) {
   const tint = (AVA_TINT.find((x) => x[0] === word(p.tint)) || AVA_TINT[0])[2];
   const face = FACES.some((x) => x[0] === word(p.ava)) ? p.ava : 'classico';
   const lv = p.level && Number.isInteger(p.level.i) && LEVELS[p.level.i] ? p.level.i : 0;
-  const tabs = [];
+  const pick = (cls, items) => `<div class="pp-set"><div class="${cls}">${items.map(([art, n, d]) => `<button type="button" data-n="${esc(n)}" data-d="${esc(d)}">${art}${cls === 'pp-ins' ? `<b>${esc(n)}</b>` : ''}</button>`).join('')}</div><p class="pp-say" aria-live="polite">${cls === 'pp-ins' ? T.hint : ''}</p></div>`;
+  const sec = (n, c, html) => `<section class="pp-sec"><h2>${n}${c ? `<small>${c}</small>` : ''}</h2>${html}</section>`;
+  let body = '';
   if (p.ins) {
     const ins = ORDER.filter((id) => p.ins[id] && INS[id]);
-    tabs.push(['ins', T.ins, ins.length, ins.length ? `<ul class="pp-ins">${ins.map((id) => { const l = insLook(id, p); return `<li>${insSvg(l.art, l.color)}<div><b>${esc(l.name)}</b><span>${esc(l.desc || INS[id][1])}</span></div></li>`; }).join('')}</ul>` : `<p class="pp-muted">${T.none}</p>`]);
+    body += sec(T.ins, '', ins.length ? pick('pp-ins', ins.map((id) => { const l = insLook(id, p); return [insSvg(l.art, l.color), l.name, l.desc || INS[id][1]]; })) : `<p class="pp-muted">${T.none}</p>`);
   }
   if (p.got) {
     const got = p.got, ach = Object.keys(got).filter((id) => ACH[id]).sort((a, b) => got[a] - got[b]), total = +p.total || Object.keys(ACH).length;
-    tabs.push(['ach', T.ach, `${ach.length}/${total}`, `<span class="pp-bar" aria-hidden="true"><i style="--p:${Math.min(1, ach.length / total)}"></i></span>
-      ${ach.length ? `<ul class="pp-ach">${ach.map((id) => `<li>${medalSvg(id, ACH[id][2])}<div><b>${esc(ACH[id][0])}</b><span>${esc(ACH[id][1])}</span></div></li>`).join('')}</ul>` : `<p class="pp-muted">${T.noAch}</p>`}`]);
+    body += sec(T.ach, `${ach.length} ${T.of} ${total}`, ach.length ? pick('pp-ach', ach.map((id) => [medalSvg(id, ACH[id][2]), ACH[id][0], ACH[id][1]])) : `<p class="pp-muted">${T.noAch}</p>`);
   }
   if (p.st || p.since) {
-    const st = p.st || {}, row = (t, v) => `<li><span>${t}</span><b>${esc(v)}</b></li>`;
-    tabs.push(['info', T.info, '', `<ul class="pp-info">${p.st ? row(T.scans, st.scans || 0) + row(T.weeks, st.best || 0) + row(T.freed, fmtBytes(st.freed)) : ''}${p.since ? row(T.since, day(p.since)) : ''}</ul>`]);
+    const st = p.st || {}, cell = (t, v) => `<li><b>${esc(v)}</b><span>${t}</span></li>`;
+    body += sec(T.info, '', `<ul class="pp-info">${p.st ? cell(T.scans, st.scans || 0) + cell(T.weeks, st.best || 0) + cell(T.freed, fmtBytes(st.freed)) : ''}${p.since ? cell(T.since, day(p.since)) : ''}</ul>`);
   }
   return `<article class="pp-card" style="--ring:${ring}">
-    <div class="pp-banner" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pp-banner" aria-hidden="true"></div>
     <div class="pp-head"><span class="pp-ava" style="${tint ? '--tint:' + tint : ''}">${faceHtml(face)}</span>
-      <div class="pp-who"><h1>${esc(p.name)}</h1><p><span>@${esc(p.handle)}</span><span class="pp-lvl">${T.lvl} ${lv + 1} · ${esc(LEVELS[lv][1])}</span></p></div></div>
-    ${tabs.length ? `<div class="pp-tabs" role="tablist" aria-label="${T.ins}">${tabs.map(([k, n, c], i) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-tab="${k}">${n}${c !== '' ? `<small>${c}</small>` : ''}</button>`).join('')}<i class="pp-ind" aria-hidden="true"></i></div>
-    ${tabs.map(([k, , , html], i) => `<section class="pp-panel" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}" ${i ? 'hidden' : ''}>${html}</section>`).join('')}` : ''}
+      <div class="pp-who"><h1>${esc(p.name)}</h1><p><span>@${esc(p.handle)}</span><span>${T.lvl} ${lv + 1}, ${esc(LEVELS[lv][1])}</span></p></div></div>
+    ${body}
   </article>`;
 }
-function tabsOn() {
-  const bar = document.querySelector('.pp-tabs'); if (!bar) return;
-  const ind = bar.querySelector('.pp-ind');
-  const move = (b) => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
-  const pick = (b) => { for (const x of bar.querySelectorAll('[role=tab]')) { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById('p-' + x.dataset.tab).hidden = !on; } move(b); };
-  bar.addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) pick(b); });
-  bar.addEventListener('keydown', (e) => { const t = [...bar.querySelectorAll('[role=tab]')], i = t.indexOf(document.activeElement); if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const n = t[(i + (e.key === 'ArrowRight' ? 1 : t.length - 1)) % t.length]; n.focus(); pick(n); });
-  requestAnimationFrame(() => move(bar.querySelector('[aria-selected=true]')));
+function sayOn() {
+  for (const set of document.querySelectorAll('.pp-set')) {
+    const say = set.querySelector('.pp-say');
+    const hint = say.textContent;
+    let kept = null;
+    const show = (b) => { if (b) { say.innerHTML = `<b>${esc(b.dataset.n)}</b> ${esc(b.dataset.d)}`; } else say.textContent = hint; for (const x of set.querySelectorAll('button')) x.classList.toggle('on', x === b); };
+    set.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') show(b); });
+    set.addEventListener('pointerleave', () => show(kept));
+    set.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b?.matches(':focus-visible')) show(b); });
+    set.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { kept = kept === b ? null : b; show(kept); } });
+  }
 }
 const box = document.getElementById('pp');
 const u = (new URLSearchParams(location.search).get('u') || '').toLowerCase();
@@ -71,7 +74,7 @@ const fail = (h, t) => { box.innerHTML = `<div class="pp-empty"><h1>${h}</h1><p>
 if (!/^[a-z0-9_]{3,20}$/.test(u)) fail(T.nf, T.nfT);
 else fetch(API + '/v1/p/' + encodeURIComponent(u), { credentials: 'omit', referrerPolicy: 'no-referrer' })
   .then(async (r) => { if (r.status === 404) return fail(T.nf, T.nfT); if (!r.ok) throw 0; const p = await r.json();
-    document.title = (p.name || p.handle) + ' · Plumi'; box.innerHTML = view(p); tabsOn(); document.getElementById('pp-foot').hidden = false; })
+    document.title = (p.name || p.handle) + ' · Plumi'; box.innerHTML = view(p); sayOn(); document.getElementById('pp-foot').hidden = false; })
   .catch(() => fail(T.nf, T.off));
 
 document.getElementById('pp-copy')?.addEventListener('click', (e) => { const b = e.currentTarget, u = new URLSearchParams(location.search).get('u') || ''; navigator.clipboard.writeText(API + '/u/' + encodeURIComponent(u)).then(() => { b.querySelector('span').textContent = T.copied; }); });
