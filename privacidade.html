@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade | Plumi</title>
+<meta name="description" content="O que o Plumi guarda, o que sai do seu PC e quando. Resumo: sem telemetria, e a internet só é usada quando você pede.">
+<link rel="icon" href="img/logo-32.png">
+<link rel="stylesheet" href="css/site.css?v=eb453e82">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+  <a class="btn btn-main" href="/#baixar" data-download data-win>Baixar grátis</a>
+</div></header>
+<main class="wrap doc" id="conteudo">
+  <h1>Privacidade</h1>
+  <p class="upd">Atualizado em 23 de dezembro de 2026</p>
+
+  <div class="box"><b>Resumo:</b> o Plumi não tem telemetria. O que ele descobre sobre o seu PC fica no seu PC. A internet só é usada quando você clica em algo que precisa dela.</div>
+
+  <h2>O que o app guarda no seu PC</h2>
+  <ul>
+    <li>O histórico dos ajustes, com o valor original de cada um, pra você poder desfazer. Fica em <code>%APPDATA%\Plumi</code>.</li>
+    <li>Suas preferências (tema, favoritos, sobreposições) e o resultado dos testes que você rodou.</li>
+    <li>A chave do Pro, se você ativar, e a autorização que o servidor do Plumi devolve.</li>
+  </ul>
+  <p>Nada disso é enviado pra gente. Se você desinstalar e apagar essa pasta, não sobra nada.</p>
+
+  <h2>Quando o app usa a internet</h2>
+  <p>Só quando você pede, e o app avisa antes:</p>
+  <ul>
+    <li><b>Testes de internet:</b> medem a resposta e a velocidade usando servidores da Cloudflare. O download de teste gasta 25 MB e é descartado.</li>
+    <li><b>Teste e troca de DNS:</b> pergunta a alguns servidores de DNS públicos qual responde mais rápido.</li>
+    <li><b>Ping na sobreposição:</b> se você ligar, mede o tempo de resposta enquanto estiver ligada.</li>
+    <li><b>Instalar e atualizar programas:</b> usa o winget, da própria Microsoft.</li>
+    <li><b>Ativar o Pro:</b> manda pro servidor do Plumi a chave e um código do PC. O código é um resumo embaralhado da identificação do Windows: não dá pra voltar ao original e não diz quem você é. Depois, o app confere a chave a cada 7 dias quando tem internet (até 30 dias sem internet, o Pro continua). O servidor guarda só o número da chave, o código do PC e as datas da ativação, pra uma chave valer em um PC por vez.</li>
+    <li><b>Anúncios (só no grátis):</b> se você aceitar, o app baixa a lista do servidor do Plumi. O servidor só soma "+1 visto" e "+1 clique" por anúncio, sem saber quem viu e sem guardar IP. Pra não contar a mesma conexão duas vezes no mesmo dia, fica um código embaralhado que não dá pra voltar ao IP e é apagado no dia seguinte. Recusou? O app mostra só os que já vêm dentro dele.</li>
+    <li><b>Perfil na nuvem (opcional):</b> se você ligar em Perfil, o app manda pro servidor do Plumi o código do PC, o apelido, a foto escolhida (uma das caras do passarinho), as conquistas e os números do app (varreduras, espaço liberado, ajustes). Nada do Windows, dos seus arquivos ou de quem você é. Serve pra guardar o perfil e dar as insígnias. Você desliga quando quiser em Perfil, e aí tudo é apagado do servidor.</li>
+    <li><b>Perfil público (Pro, opcional):</b> se você escolher um @ e deixar público, qualquer pessoa com o link vê o apelido, a foto, as insígnias, as conquistas e esses números. A página não aparece em buscadores. Perfis com apelido ofensivo podem ser escondidos pela equipe.</li>
+  </ul>
+  <p>Nesses casos, os servidores de quem responde (Cloudflare, provedores de DNS, Microsoft e o servidor do Plumi, que roda na Cloudflare) veem o seu IP, como em qualquer acesso à internet. O servidor do Plumi não guarda o IP.</p>
+
+  <h2>"Copiar pra minha IA"</h2>
+  <p>Esse relatório vai pra sua área de transferência, e só sai do PC se você colar em algum lugar. Ele nunca inclui IP, senha, nome de usuário, nome do PC ou número de série.</p>
+
+  <h2>Este site</h2>
+  <p>Sem cookies, sem ferramenta de análise e sem nada carregado de outros sites. A única coisa que o site guarda é a sua escolha de tema claro ou escuro (e de idioma, se você trocar), no seu próprio navegador. A empresa que hospeda o site pode guardar registros técnicos de acesso (como IP e horário) por segurança, como em qualquer site.</p>
+  <p>O link do Discord leva pra fora do site. Lá vale a privacidade do próprio Discord.</p>
+  <p>Pra mostrar o aviso de Windows 10, o site pergunta ao seu navegador a versão do Windows. Essa informação fica no seu navegador e não é enviada pra lugar nenhum.</p>
+
+  <h2>Compra do Pro</h2>
+  <p>O pagamento é feito por uma empresa de pagamentos, que trata os dados do cartão ou do Pix. A gente recebe só o necessário pra mandar a chave e cuidar de reembolso: seu e-mail e o que você comprou.</p>
+
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode pedir pra ver, corrigir ou apagar os dados da sua compra. É só escrever pra <span data-contact>o e-mail de suporte (em breve aqui)</span>.</p>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+  <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/termos">Termos</a><a href="/anuncie">Anuncie</a><a href="/novidades">Novidades</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
+</div></footer>
+<script type="module" src="js/site.js?v=4dc68238"></script>
+</body>
+</html>
