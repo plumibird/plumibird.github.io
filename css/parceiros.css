@@ -61,4 +61,10 @@
 .pt-out .btn { width: 100%; }
 .pt-out p { font-size: 14px; color: var(--muted); }
 @media (min-width: 860px) { .pt-sim { grid-template-columns: 1fr 1fr; gap: 28px; } .pt-out { padding: 32px; } }
-.pt-f label small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.pt-canal { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pt-canal legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
+.pt-canal label { position: relative; }
+.pt-canal input { position: absolute; opacity: 0; pointer-events: none; }
+.pt-canal span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 4px; border-radius: 12px; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 75%, var(--bg)); cursor: pointer; transition: box-shadow .15s ease; }
+.pt-canal input:checked + span { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+.pt-canal input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }

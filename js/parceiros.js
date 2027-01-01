@@ -36,16 +36,40 @@ send.disabled = !open;
 
 const MSG = {
   nome: 'Escreva o seu nome.',
-  email: 'Escreva um e-mail válido, tipo nome@exemplo.com.',
-  whats: 'Confira o número, com DDD. Ou deixe em branco.',
   rede: 'Escreva o link ou o @ da sua rede principal.',
   plano: 'Conte em uma frase como pretende divulgar.',
   maior18: 'O programa é só pra maiores de 18 anos.',
   regras: 'Pra participar, precisa aceitar as regras.',
   privacidade: 'Pra enviar, precisa aceitar o aviso de privacidade.',
 };
-const fields = $$('[name]', form);
-const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || !el.required || el.value.trim() !== '');
+const CANAL = {
+  whatsapp: { label: 'Seu WhatsApp, com DDD', type: 'tel', mode: 'tel', auto: 'tel', max: 24, pattern: '[0-9+\\(\\)\\s.\\-]{8,24}', hint: '(11) 90000-0000', err: 'Confira o número, com DDD.' },
+  discord: { label: 'Seu usuário do Discord', type: 'text', mode: 'text', auto: 'off', max: 38, pattern: '@?[A-Za-z0-9._]{2,32}(#[0-9]{4})?', hint: 'seu.usuario', err: 'Escreva o seu usuário do Discord, não o apelido.' },
+  email: { label: 'Seu e-mail', type: 'email', mode: 'email', auto: 'email', max: 160, pattern: '', hint: 'nome@exemplo.com', err: 'Escreva um e-mail válido, tipo nome@exemplo.com.' },
+};
+const contact = $('#f-contato'), typed = {};
+const canalNow = () => $('[name="canal"]:checked', form).value;
+let canal = 'whatsapp';
+const setCanal = () => {
+  typed[canal] = contact.value;
+  canal = canalNow();
+  const c = CANAL[canal];
+  $('#l-contato').textContent = c.label;
+  contact.type = c.type;
+  contact.inputMode = c.mode;
+  contact.autocomplete = c.auto;
+  contact.maxLength = c.max;
+  if (c.pattern) contact.pattern = c.pattern; else contact.removeAttribute('pattern');
+  contact.placeholder = c.hint;
+  contact.value = typed[canal] || '';
+  MSG.contato = c.err;
+  contact.removeAttribute('aria-invalid');
+  $('#e-contato').textContent = '';
+};
+for (const el of $$('[name="canal"]', form)) el.addEventListener('change', setCanal);
+setCanal();
+const fields = $$('[name]:not([type="radio"])', form);
+const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || el.value.trim() !== '');
 const check = (el) => {
   const ok = valid(el), err = $('#e-' + el.name);
   el.setAttribute('aria-invalid', String(!ok));
@@ -69,6 +93,7 @@ form.addEventListener('submit', async (e) => {
   const bad = fields.filter((el) => !check(el));
   if (bad.length) { bad[0].focus(); return; }
   const data = Object.fromEntries(fields.map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value.trim()]));
+  data.canal = canal;
   setBusy(true);
   try {
     const r = await fetch(C.FORM_ENDPOINT, {
