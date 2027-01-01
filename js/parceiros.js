@@ -37,19 +37,40 @@ send.disabled = !open;
 
 const MSG = {
   nome: 'Escreva o seu nome.',
-  rede: 'Escreva o link ou o @ da sua rede principal.',
+  redeTipo: 'Escolha a sua rede principal.',
+  perfil: 'Escreva o seu @ ou o link.',
   plano: 'Conte em uma frase como pretende divulgar.',
   maior18: 'O programa é só pra maiores de 18 anos.',
   regras: 'Pra participar, precisa aceitar as regras.',
   privacidade: 'Pra enviar, precisa aceitar o aviso de privacidade.',
 };
 const CANAL = {
-  whatsapp: { label: 'Seu WhatsApp, com DDD', type: 'tel', mode: 'tel', auto: 'tel', max: 24, pattern: '[0-9+\\(\\)\\s.\\-]{8,24}', hint: '(11) 90000-0000', err: 'Confira o número, com DDD.' },
+  whatsapp: { label: 'Seu WhatsApp, com DDD', type: 'tel', mode: 'tel', auto: 'tel', max: 24, pattern: '\\([1-9][1-9]\\) (9[0-9]{4}|[2-5][0-9]{3})-[0-9]{4}|\\+(?!55)[0-9 ]{8,20}', hint: '(11) 90000-0000', err: 'Confira o número, com DDD.' },
   email: { label: 'Seu e-mail', type: 'email', mode: 'email', auto: 'email', max: 160, pattern: '', hint: 'nome@exemplo.com', err: 'Escreva um e-mail válido, tipo nome@exemplo.com.' },
 };
 const contact = $('#f-contato'), typed = {};
 const canalNow = () => $('[name="canal"]:checked', form).value;
 let canal = 'whatsapp';
+const phone = (raw) => {
+  if (/^\s*\+(?!\s*55[\s(]*\d)/.test(raw)) return '+' + raw.replace(/[^\d ]/g, '').slice(0, 20);
+  let d = raw.replace(/\D/g, '').replace(/^0+/, '');
+  if (d.startsWith('55') && (raw.trim().startsWith('+') || d.length > 11)) d = d.slice(2);
+  const cell = d[2] === '9', cut = cell ? 7 : 6;
+  d = d.slice(0, cell ? 11 : 10);
+  if (!d) return '';
+  if (d.length < 3) return '(' + d;
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, cut) + (d.length > cut ? '-' + d.slice(cut) : '');
+};
+contact.addEventListener('input', () => {
+  if (canal !== 'whatsapp') return;
+  const old = contact.value, after = old.slice(contact.selectionStart).replace(/\D/g, '').length;
+  const now = phone(old);
+  if (now === old) return;
+  contact.value = now;
+  let at = now.length;
+  for (let left = after; left > 0 && at > 0; at--) if (/\d/.test(now[at - 1])) left--;
+  contact.setSelectionRange(at, at);
+});
 const setCanal = () => {
   typed[canal] = contact.value;
   canal = canalNow();
@@ -68,6 +89,9 @@ const setCanal = () => {
 };
 for (const el of $$('[name="canal"]', form)) el.addEventListener('change', setCanal);
 setCanal();
+const NET = { 'Servidor do Discord': ['Link do convite do servidor', 'discord.gg/...'], 'Site ou blog': ['Link do site', 'seusite.com'], Outra: ['Qual rede e qual o seu perfil?', 'Nome da rede, @seuperfil'] };
+const net = $('#f-redeTipo');
+net.addEventListener('change', () => { const [l, h] = NET[net.value] || ['Seu @ ou link do perfil', '@seuperfil']; $('#l-perfil').textContent = l; $('#f-perfil').placeholder = h; });
 const fields = $$('[name]:not([type="radio"])', form);
 const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || el.value.trim() !== '');
 const check = (el) => {
@@ -98,6 +122,9 @@ form.addEventListener('submit', async (e) => {
   if (bad.length) { bad[0].focus(); return; }
   const data = Object.fromEntries(fields.map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value.trim()]));
   data.canal = canal;
+  data.rede = data.redeTipo + ': ' + data.perfil;
+  delete data.redeTipo;
+  delete data.perfil;
   setBusy(true);
   try {
     const r = await fetch(C.FORM_ENDPOINT, {
@@ -108,9 +135,7 @@ form.addEventListener('submit', async (e) => {
     });
     if (!r.ok) throw new Error(String(r.status));
     form.reset();
-    form.hidden = true;
-    $('#form-done').hidden = false;
-    $('#form-done').focus();
+    location.href = '/obrigado#ok';
   } catch {
     status.textContent = 'Não deu pra confirmar o envio. O que você escreveu continua aqui: confira a internet e tente de novo.';
   } finally {

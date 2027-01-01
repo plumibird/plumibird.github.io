@@ -15,7 +15,7 @@
 <meta property="og:description" content="Indique o Plumi e ganhe por cada Pro vendido.">
 <meta property="og:image" content="img/logo-256.png">
 <link rel="stylesheet" href="css/site.css?v=04c061c7">
-<link rel="stylesheet" href="css/parceiros.css?v=0c5a52a1">
+<link rel="stylesheet" href="css/parceiros.css?v=8d58d766">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -185,14 +185,15 @@
         <form class="pt-form" id="form" novalidate>
           <p class="pt-safe"><span data-i="shield"></span><span><b>Não pedimos CPF, senha nem chave Pix.</b> Todos os campos abaixo são obrigatórios.</span></p>
           <h3 class="pt-step">Sobre a sua divulgação</h3>
-          <div class="pt-f"><label for="f-rede">Rede social principal</label><small id="h-rede">A rede e o seu @, ou o link do perfil.</small><input id="f-rede" name="rede" type="text" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="Instagram, @seuperfil" required aria-describedby="e-rede h-rede"><span class="pt-err" id="e-rede"></span></div>
-          <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><small id="h-plano">Uma ou duas frases já bastam.</small><textarea id="f-plano" name="plano" rows="3" maxlength="1000" required aria-describedby="e-plano h-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
+          <div class="pt-f"><label for="f-redeTipo">Sua rede principal</label><select id="f-redeTipo" name="redeTipo" required aria-describedby="e-redeTipo"><option value="">Escolha a rede</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Kwai</option><option>Twitch</option><option>X (Twitter)</option><option>Facebook</option><option>Servidor do Discord</option><option>Site ou blog</option><option>Outra</option></select><span class="pt-err" id="e-redeTipo"></span></div>
+          <div class="pt-f"><label for="f-perfil" id="l-perfil">Seu @ ou link do perfil</label><input id="f-perfil" name="perfil" type="text" maxlength="160" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@seuperfil" required aria-describedby="e-perfil"><span class="pt-err" id="e-perfil"></span></div>
+          <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><small id="h-plano">Uma ou duas frases já bastam.</small><textarea id="f-plano" placeholder="Ex.: um vídeo mostrando o Raio-X no meu PC" name="plano" rows="3" maxlength="1000" required aria-describedby="e-plano h-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
           <h3 class="pt-step">Pra gente falar com você</h3>
           <div class="pt-f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><span class="pt-err" id="e-nome"></span></div>
           <fieldset class="pt-canal"><legend>Por onde prefere que a gente fale com você?</legend>
             <label><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="canal" value="email"><span>E-mail</span></label>
           </fieldset>
-          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><small id="h-contato">Só pra falar da sua inscrição e do programa.</small><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\)\s.\-]{8,24}" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato h-contato"><span class="pt-err" id="e-contato"></span></div>
+          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><small id="h-contato">Só pra falar da sua inscrição e do programa.</small><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato h-contato"><span class="pt-err" id="e-contato"></span></div>
           <div class="pt-checks">
             <div class="pt-c"><label><input type="checkbox" name="maior18" required aria-describedby="e-maior18"><span>Confirmo que tenho 18 anos ou mais.</span></label><span class="pt-err" id="e-maior18"></span></div>
             <div class="pt-c"><label><input type="checkbox" name="regras" required aria-describedby="e-regras"><span>Li e aceito as <a href="#regras">regras do programa</a>.</span></label><span class="pt-err" id="e-regras"></span></div>
@@ -207,11 +208,6 @@
           <button class="btn btn-main btn-big" id="send" type="submit" disabled><span id="send-label">Enviar inscrição</span></button>
           <p class="pt-next">Depois de enviar, a gente lê a inscrição. Se você entrar na turma, falamos com você pelo contato escolhido.</p>
         </form>
-        <div class="pt-done" id="form-done" tabindex="-1" role="status" hidden>
-          <img src="img/logo-128.png" alt="" width="72" height="72">
-          <h3>Inscrição enviada</h3>
-          <p>A inscrição não garante a vaga. Se você entrar na primeira turma, a gente fala com você pelo contato que você deixou.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -224,7 +220,7 @@
     <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/novidades">Novidades</a></nav>
   </div>
 </footer>
-<script type="module" src="js/site.js?v=5402f1f0"></script>
-<script type="module" src="js/parceiros.js?v=c1fcc693"></script>
+<script type="module" src="js/site.js?v=652326c8"></script>
+<script type="module" src="js/parceiros.js?v=2f3194a5"></script>
 </body>
 </html>
