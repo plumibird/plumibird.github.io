@@ -45,7 +45,6 @@ const MSG = {
 };
 const CANAL = {
   whatsapp: { label: 'Seu WhatsApp, com DDD', type: 'tel', mode: 'tel', auto: 'tel', max: 24, pattern: '[0-9+\\(\\)\\s.\\-]{8,24}', hint: '(11) 90000-0000', err: 'Confira o número, com DDD.' },
-  discord: { label: 'Seu usuário do Discord', type: 'text', mode: 'text', auto: 'off', max: 38, pattern: '@?[A-Za-z0-9._]{2,32}(#[0-9]{4})?', hint: 'seu.usuario', err: 'Escreva o seu usuário do Discord, não o apelido.' },
   email: { label: 'Seu e-mail', type: 'email', mode: 'email', auto: 'email', max: 160, pattern: '', hint: 'nome@exemplo.com', err: 'Escreva um e-mail válido, tipo nome@exemplo.com.' },
 };
 const contact = $('#f-contato'), typed = {};

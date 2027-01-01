@@ -61,7 +61,7 @@
 .pt-out .btn { width: 100%; }
 .pt-out p { font-size: 14px; color: var(--muted); }
 @media (min-width: 860px) { .pt-sim { grid-template-columns: 1fr 1fr; gap: 28px; } .pt-out { padding: 32px; } }
-.pt-canal { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pt-canal { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pt-canal legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
 .pt-canal label { position: relative; }
 .pt-canal input { position: absolute; opacity: 0; pointer-events: none; }
