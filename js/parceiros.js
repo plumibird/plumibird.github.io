@@ -10,6 +10,7 @@ const rates = Object.values(C.plans).map((x) => x.rate), lo = Math.min(...rates)
 const values = {
   rate: lo === hi ? pct(lo) : `${pct(lo)} a ${pct(hi)}`,
   days: String(C.releaseDays),
+  bonus: 'R$ ' + C.firstSaleBonus,
   max: brl(Math.max(...Object.keys(C.plans).map(earn))),
 };
 for (const el of $$('[data-v]')) el.textContent = values[el.dataset.v];
