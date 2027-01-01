@@ -10,7 +10,7 @@ const CONFIG = {
 document.documentElement.classList.add('js');
 const EN = document.documentElement.lang.startsWith('en');
 const L = (pt, en) => (EN ? en : pt);
-const PT_ONLY = ['/anuncie'];
+const PT_ONLY = ['/anuncie', '/parceiros'];
 const PAGES = {baixar: 'download', novidades: 'changelog', privacidade: 'privacy', termos: 'terms'};
 const ANCHORS = {baixar: 'download', precos: 'pricing', telas: 'screens', duvidas: 'faq', diversao: 'fun', destaques: 'highlights', confianca: 'trust', como: 'how', recursos: 'features', fundador: 'founders', comprar: 'buy', reembolso: 'refund', aviso: 'notice', conteudo: 'content'};
 const flip = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
