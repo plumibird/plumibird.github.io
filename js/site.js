@@ -61,6 +61,21 @@ const P = {
 const WIN = '<svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>';
 const svg = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 for (const el of $$('[data-i]')) el.insertAdjacentHTML('afterbegin', svg(el.dataset.i));
+const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+if (PHONE) for (const el of $$('.btn[data-download], .btn[data-file]')) {
+  el.textContent = el.matches('.btn-big') ? L('Mandar o link pro meu PC', 'Send the link to my PC') : L('Mandar pro PC', 'Send to PC');
+  el.href = EN ? '/en/download' : '/baixar';
+  for (const a of ['data-download', 'data-file', 'data-win']) el.removeAttribute(a);
+  el.dataset.send = '';
+}
+async function sendToPc() {
+  const url = location.origin + (EN ? '/en/download' : '/baixar');
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Plumi', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast(L('Link copiado. Mande pra você e abra no PC.', 'Link copied. Send it to yourself and open it on your PC.')); }
+  catch { toast(url); }
+}
 for (const el of $$('[data-win]')) el.insertAdjacentHTML('afterbegin', WIN);
 
 if (CONFIG.contact) for (const el of $$('[data-contact]')) el.innerHTML = `<a href="mailto:${CONFIG.contact}">${CONFIG.contact}</a>`;
@@ -129,6 +144,7 @@ if (!reduce && matchMedia('(pointer: fine)').matches) $$('.btn-big').forEach((b)
 
 document.addEventListener('click', (e) => {
   const SOON = L('Piu! O download abre no lançamento da versão 0.1.0 beta. Entra no Discord pra saber primeiro!', 'Tweet! Downloads open with the 0.1.0 beta launch. Join the Discord to hear first!');
+  if (e.target.closest('[data-send]')) { e.preventDefault(); sendToPc(); return; }
   const fl = e.target.closest('[data-file]');
   if (fl) {
     feathers(fl);

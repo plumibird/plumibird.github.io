@@ -15,7 +15,7 @@
 <meta property="og:description" content="Indique o Plumi e ganhe por cada Pro vendido.">
 <meta property="og:image" content="img/logo-256.png">
 <link rel="stylesheet" href="css/site.css?v=04c061c7">
-<link rel="stylesheet" href="css/parceiros.css?v=8d60c892">
+<link rel="stylesheet" href="css/parceiros.css?v=e593b450">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -183,24 +183,29 @@
       <div class="pt-form-wrap">
         <p class="pt-closed" id="form-closed">O formulário ainda não está recebendo inscrições.</p>
         <form class="pt-form" id="form" novalidate>
+          <p class="pt-safe"><span data-i="shield"></span><span><b>Não pedimos CPF, senha nem chave Pix.</b> Todos os campos abaixo são obrigatórios.</span></p>
+          <h3 class="pt-step">Sobre a sua divulgação</h3>
+          <div class="pt-f"><label for="f-rede">Rede social principal</label><small id="h-rede">A rede e o seu @, ou o link do perfil.</small><input id="f-rede" name="rede" type="text" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="Instagram, @seuperfil" required aria-describedby="e-rede h-rede"><span class="pt-err" id="e-rede"></span></div>
+          <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><small id="h-plano">Uma ou duas frases já bastam.</small><textarea id="f-plano" name="plano" rows="3" maxlength="1000" required aria-describedby="e-plano h-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
+          <h3 class="pt-step">Pra gente falar com você</h3>
           <div class="pt-f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><span class="pt-err" id="e-nome"></span></div>
           <fieldset class="pt-canal"><legend>Por onde prefere que a gente fale com você?</legend>
             <label><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="canal" value="discord"><span>Discord</span></label><label><input type="radio" name="canal" value="email"><span>E-mail</span></label>
           </fieldset>
-          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\)\s.\-]{8,24}" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato"><span class="pt-err" id="e-contato"></span></div>
-          <div class="pt-f"><label for="f-rede">Rede social principal</label><input id="f-rede" name="rede" type="text" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="Link ou @ e qual rede" required aria-describedby="e-rede"><span class="pt-err" id="e-rede"></span></div>
-          <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><textarea id="f-plano" name="plano" rows="4" maxlength="1000" required aria-describedby="e-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
+          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><small id="h-contato">Só pra falar da sua inscrição e do programa.</small><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\)\s.\-]{8,24}" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato h-contato"><span class="pt-err" id="e-contato"></span></div>
           <div class="pt-checks">
             <div class="pt-c"><label><input type="checkbox" name="maior18" required aria-describedby="e-maior18"><span>Confirmo que tenho 18 anos ou mais.</span></label><span class="pt-err" id="e-maior18"></span></div>
             <div class="pt-c"><label><input type="checkbox" name="regras" required aria-describedby="e-regras"><span>Li e aceito as <a href="#regras">regras do programa</a>.</span></label><span class="pt-err" id="e-regras"></span></div>
             <div class="pt-c"><label><input type="checkbox" name="privacidade" required aria-describedby="e-privacidade"><span>Li e aceito o <a href="#privacidade">aviso de privacidade</a>.</span></label><span class="pt-err" id="e-privacidade"></span></div>
           </div>
-          <div class="pt-priv" id="privacidade">
-            <p><b>Privacidade.</b> Coletamos o que você preenche aqui: nome, o contato que você escolher (WhatsApp, Discord ou e-mail), rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você sobre o programa. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord.</p>
+          <details class="pt-priv" id="privacidade">
+            <summary>Seus dados são usados só no programa de parceiros. Ver aviso completo</summary>
+            <p>Coletamos o que você preenche aqui: nome, o contato que você escolher (WhatsApp, Discord ou e-mail), rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você sobre o programa. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord.</p>
             <p>Pra pedir a exclusão, abra um ticket no <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord do Plumi</a>.</p>
-          </div>
+          </details>
           <p class="pt-status" id="form-status" role="alert"></p>
           <button class="btn btn-main btn-big" id="send" type="submit" disabled><span id="send-label">Enviar inscrição</span></button>
+          <p class="pt-next">Depois de enviar, a gente lê a inscrição. Se você entrar na turma, falamos com você pelo contato escolhido.</p>
         </form>
         <div class="pt-done" id="form-done" tabindex="-1" role="status" hidden>
           <img src="img/logo-128.png" alt="" width="72" height="72">
@@ -219,7 +224,7 @@
     <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/novidades">Novidades</a></nav>
   </div>
 </footer>
-<script type="module" src="js/site.js?v=aa70f31e"></script>
-<script type="module" src="js/parceiros.js?v=29665da9"></script>
+<script type="module" src="js/site.js?v=5402f1f0"></script>
+<script type="module" src="js/parceiros.js?v=11c09f99"></script>
 </body>
 </html>

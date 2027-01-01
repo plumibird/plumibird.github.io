@@ -79,6 +79,10 @@ const check = (el) => {
 };
 for (const el of fields) el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); });
 
+for (const el of fields) if (el.type !== 'checkbox') el.addEventListener('blur', () => { if (el.value.trim()) check(el); });
+const notice = $('#privacidade');
+$('a[href="#privacidade"]', form).addEventListener('click', () => { notice.open = true; });
+
 let busy = false;
 const setBusy = (on) => {
   busy = on;
