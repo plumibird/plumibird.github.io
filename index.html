@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plumi: deixe o PC mais leve, sem mentira | Windows 11</title>
-<meta name="description" content="O Plumi mostra o que pesa no seu PC com Windows 11 e resolve em um clique. Cada ajuste diz quando ajuda, quando não faz diferença e qual o risco. Grátis, sem conta, e cada ajuste tem volta.">
+<meta name="description" content="O Plumi mostra o que pesa no seu PC com Windows 11, e cada problema vem com o seu botão. Cada ajuste diz quando ajuda, quando não faz diferença e qual o risco. Grátis, sem conta, e cada ajuste tem volta.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/logo-32.png">
@@ -43,7 +43,7 @@
     <div class="wrap">
       <span class="eyebrow"><span class="dot" data-i="spark"></span>Otimizador pra Windows 11 que fala a verdade</span>
       <h1 aria-label="Seu PC mais leve. Sem mentira.">Seu PC mais leve. <span class="rot" aria-hidden="true"><span class="grad-text">Sem mentira.</span><span class="grad-text">Sem susto.</span><span class="grad-text">Com volta.</span><span class="grad-text">Do seu jeito.</span></span></h1>
-      <p class="lead">O Plumi mostra o que está pesando no seu PC e resolve em um clique. Cada ajuste diz quando ajuda, quando não faz diferença e qual o risco. E cada ajuste tem volta.</p>
+      <p class="lead">O Plumi mostra o que está pesando no seu PC, e cada problema vem com o seu botão. Cada ajuste diz quando ajuda, quando não faz diferença e qual o risco. E cada ajuste tem volta.</p>
       <div class="cta-row" id="baixar">
         <a class="btn btn-main btn-big" href="#baixar" data-download data-win>Baixar grátis pro Windows 11</a>
         <a class="btn btn-ghost btn-big" href="#como">Ver como funciona</a>
@@ -51,9 +51,10 @@
       <ul class="reassure">
         <li data-i="check">Grátis de verdade</li>
         <li data-i="check">Sem conta e sem cartão</li>
-        <li data-i="check">Sem rastreio</li>
+        <li data-i="check">Sem telemetria no app</li>
         <li data-i="check">Ajustes com botão de voltar</li>
       </ul>
+      <p class="fine">O Windows pode avisar que o app é desconhecido, porque ele ainda não tem certificado digital. <a href="/baixar#aviso">Veja o que fazer</a></p>
       <p class="os-note" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span></span></p>
 
       <div class="stage">
@@ -68,8 +69,8 @@
 
   <div class="marquee" aria-label="O que o Plumi não faz">
     <div class="track" aria-hidden="true">
-      <span><b>Sem</b> "500 FPS" inventado</span><span><b>Sem</b> desligar o antivírus</span><span><b>Sem</b> limpador de RAM</span><span><b>Sem</b> apagar sem mostrar</span><span><b>Sem</b> telemetria</span><span><b>Tudo</b> com volta</span>
-      <span><b>Sem</b> "500 FPS" inventado</span><span><b>Sem</b> desligar o antivírus</span><span><b>Sem</b> limpador de RAM</span><span><b>Sem</b> apagar sem mostrar</span><span><b>Sem</b> telemetria</span><span><b>Tudo</b> com volta</span>
+      <span><b>Sem</b> "500 FPS" inventado</span><span><b>Sem</b> desligar o antivírus</span><span><b>Sem</b> limpador de RAM</span><span><b>Sem</b> apagar sem mostrar</span><span><b>Sem</b> telemetria</span><span><b>Todo</b> ajuste tem volta</span>
+      <span><b>Sem</b> "500 FPS" inventado</span><span><b>Sem</b> desligar o antivírus</span><span><b>Sem</b> limpador de RAM</span><span><b>Sem</b> apagar sem mostrar</span><span><b>Sem</b> telemetria</span><span><b>Todo</b> ajuste tem volta</span>
     </div>
   </div>
 
@@ -77,9 +78,9 @@
     <div class="wrap">
       <ul class="rv">
         <li><b>42</b><span>ajustes, cada um com quando ajuda, quando não faz diferença e o risco</span></li>
-        <li><b>40</b><span>já testados no Windows 11, numa máquina separada antes de chegar no seu PC</span></li>
+        <li><b>40</b><span>já testados no Windows 11, em ambiente virtual, antes de chegar no seu PC</span></li>
         <li><b>0</b><span>dados enviados sem você pedir. Sem telemetria</span></li>
-        <li><b>1</b><span>clique pra voltar tudo como era</span></li>
+        <li><b>1</b><span>clique pra desfazer os ajustes</span></li>
       </ul>
       <small>Números do catálogo do app em dezembro de 2026. Testes feitos no Windows Sandbox com Windows 11.</small>
     </div>
@@ -303,7 +304,7 @@
           <h3>Grátis</h3>
           <p class="desc">O essencial pra deixar o PC leve e entender o que está acontecendo.</p>
           <div class="price"><b>R$ 0</b><span>pra sempre</span></div>
-          <p class="sub">Sem tempo de teste e sem rastreio.</p>
+          <p class="sub">Sem tempo de teste e sem telemetria.</p>
           <ul>
             <li data-i="check">Raio-X, Varredura e testes do PC</li>
             <li data-i="check">Ajustes de desempenho e visual</li>
@@ -318,8 +319,8 @@
           <h3>Pro 1 ou 3 meses</h3>
           <p class="desc">Pra experimentar tudo sem compromisso.</p>
           <div class="price"><b>R$ 14,90</b><span>1 mês</span></div>
-          <div class="price price-2"><b>R$ 22,90</b><s>R$ 26,90</s><span>3 meses</span></div>
-          <p class="sub">3 meses no preço de fundador, só no beta. Não renova sozinho.</p>
+          <div class="price price-2"><b>R$ 22,90</b><span>3 meses</span></div>
+          <p class="sub">3 meses no preço de fundador. Depois do beta: R$&nbsp;26,90. Não renova sozinho.</p>
           <ul><li data-i="check">Todas as funções Pro</li><li data-i="check">Quando acaba, o que você aplicou continua</li><li data-i="check">Renovou antes de acabar? O tempo novo começa quando o atual termina</li><li data-i="check">1 PC por chave (dá pra trocar pelo app)</li></ul>
           <a class="btn btn-ghost" href="#comprar" data-buy="month">Quero 1 ou 3 meses</a>
         </div>
@@ -328,8 +329,8 @@
           <span class="plan-ic" data-i="key"></span>
           <h3>Pro 1 ano</h3>
           <p class="desc">Um ano inteiro de Pro por menos de R$ 5 por mês.</p>
-          <div class="price"><b>R$ 59,90</b><s>R$ 79,90</s><span>1 ano</span></div>
-          <p class="sub">Sai R$ 4,99 por mês. Preço de fundador, só durante o beta.</p>
+          <div class="price"><b>R$ 59,90</b><span>1 ano</span></div>
+          <p class="sub">Sai R$ 4,99 por mês, no preço de fundador. Depois do beta: R$&nbsp;79,90.</p>
           <ul><li data-i="check">Todas as funções Pro</li><li data-i="check">Seu coração de Apoiador chega no nível mais bonito</li><li data-i="check">Chave conferida no PC, sem conta</li><li data-i="check">1 PC por chave (dá pra trocar pelo app)</li><li data-i="check">Não renova sozinho</li></ul>
           <a class="btn btn-main" href="#comprar" data-buy="year">Quero 1 ano</a>
         </div>
@@ -337,8 +338,8 @@
           <span class="plan-ic" data-i="user"></span>
           <h3>Família</h3>
           <p class="desc">1 ano de Pro pra casa toda: 3 PCs ao mesmo tempo.</p>
-          <div class="price"><b>R$ 99,90</b><s>R$ 129,90</s><span>1 ano</span></div>
-          <p class="sub">Sai R$ 33,30 por PC no ano. Preço de fundador, só no beta.</p>
+          <div class="price"><b>R$ 99,90</b><span>1 ano</span></div>
+          <p class="sub">Sai R$ 33,30 por PC no ano, no preço de fundador. Depois do beta: R$&nbsp;129,90.</p>
           <ul><li data-i="check">Tudo do Pro 1 ano</li><li data-i="check">3 PCs com a mesma chave</li><li data-i="check">Não renova sozinho</li></ul>
           <a class="btn btn-ghost" href="#comprar" data-buy="family">Quero o Família</a>
         </div>
@@ -382,7 +383,7 @@
         <details class="rv"><summary>O beta é pago?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Não. A versão estável é grátis pra todo mundo. Quem compra o Pro no beta vira <a href="/pro#fundador">fundador</a> e recebe as versões novas antes, pra testar e ajudar a decidir. Quando ficam estáveis, chegam grátis pra todos.</p></details>
         <details class="rv"><summary>O grátis é grátis mesmo?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <p>Sim. Sem tempo de teste, sem conta e sem rastreio. No grátis pode aparecer um anúncio de texto, marcado como anúncio e sem rastreio. No Pro, nunca. O Pro existe pra quem quer os atalhos que dão trabalho de fazer na mão.</p></details>
+          <p>Sim. Sem tempo de teste, sem conta e sem telemetria. No grátis pode aparecer um anúncio de texto, marcado como anúncio e sem rastrear você. No Pro, nunca. O Pro existe pra quem quer os atalhos que dão trabalho de fazer na mão.</p></details>
         <details class="rv"><summary>O app manda meus dados pra algum lugar?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Não. Não tem telemetria. A internet só é usada quando você pede: num teste de internet, no teste de DNS, no ping da sobreposição ou pra atualizar programas. O relatório "Copiar pra minha IA" nunca leva IP, senha, nome de usuário, nome do PC ou número de série. <a href="/privacidade">Ler a privacidade</a></p></details>
         <details class="rv"><summary>O Windows avisou que o app é desconhecido. E agora?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -398,7 +399,7 @@
       <div class="head rv" style="margin-bottom:0">
         <span class="kicker">Parceiros Plumi</span>
         <h2>Faz conteúdo? Ganhe indicando o Plumi.</h2>
-        <p>Você recebe de 25% a 35% do valor líquido de cada Pro vendido pela sua indicação, em Pix. Inscrições para a primeira turma.</p>
+        <p>Você ganha um link só seu e recebe de 25% a 35% do valor líquido de cada Pro vendido por ele, em Pix e sem valor mínimo pra receber. Não é renda garantida, e as vendas por indicação ainda não abriram.</p>
         <div class="cta-row" style="margin-top:28px"><a class="btn btn-main btn-big" href="/parceiros">Quero ser parceiro</a></div>
       </div>
     </div>
@@ -408,7 +409,7 @@
     <div class="wrap rv">
       <img class="logo" src="img/logo-256.png" alt="" width="88" height="88">
       <h2>Seu PC, <span class="grad-text">suas regras.</span></h2>
-      <p>Baixe grátis, olhe o Raio-X e decida com calma. Se não gostar, desfaz tudo e pronto.</p>
+      <p>Baixe grátis, olhe o Raio-X e decida com calma. Se não gostar, desfaz os ajustes e pronto.</p>
       <div class="cta-row" style="margin-top:32px"><a class="btn btn-main btn-big" href="#baixar" data-download data-win>Baixar grátis pro Windows 11</a></div>
       <p class="community"><a class="btn btn-ghost" href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Entrar no Discord</a><span>Dúvidas, ideias e novidades do beta, direto com quem faz o app.</span></p>
       <ul class="reassure"><li data-i="check">Windows 11, 64 bits</li><li data-i="check">Sem conta</li><li data-i="check">Ajustes com volta</li></ul>
@@ -434,6 +435,6 @@
     <a href="/novidades">Novidades</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
   </div>
 </footer>
-<script type="module" src="js/site.js?v=652326c8"></script>
+<script type="module" src="js/site.js?v=0fa3eb77"></script>
 </body>
 </html>

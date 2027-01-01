@@ -10,6 +10,7 @@ const rates = Object.values(C.plans).map((x) => x.rate), lo = Math.min(...rates)
 const values = {
   rate: lo === hi ? pct(lo) : `${pct(lo)} a ${pct(hi)}`,
   days: String(C.releaseDays),
+  link: String(C.linkDays || 30),
   bonus: 'R$ ' + C.firstSaleBonus,
   max: brl(Math.max(...Object.keys(C.plans).map(earn))),
 };
@@ -24,7 +25,10 @@ const simulate = () => {
   const id = $('[name="sim-plan"]:checked').value, n = Number(range.value), sales = n === 1 ? '1 venda' : n + ' vendas';
   $('#sim-count').textContent = sales;
   $('#sim-total').textContent = brl(Math.round(earn(id) * n * 100) / 100);
-  $('#sim-sub').textContent = `${sales} do Pro ${C.plans[id].name} x ${brl(earn(id))}`;
+  $('#sim-sub').textContent = `${sales} de ${C.plans[id].name}`;
+  $('#sim-low').hidden = id === 'mes';
+  $('#sim-low-total').textContent = brl(Math.round(earn('mes') * n * 100) / 100);
+  $('#sim-low-sub').textContent = `${sales} de ${C.plans.mes.name}`;
   range.setAttribute('aria-valuetext', sales);
 };
 for (const el of [range, ...$$('[name="sim-plan"]')]) el.addEventListener('input', simulate);

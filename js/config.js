@@ -1,7 +1,8 @@
 export const PARTNERS = {
   FORM_ENDPOINT: 'https://plumi-api.glvs.workers.dev/v1/partner',
   feeRate: 0.087,
-  releaseDays: 7,
+  releaseDays: 8,
+  linkDays: 30,
   firstSaleBonus: 5,
   plans: {
     familia: { name: 'Família, 1 ano', price: 99.90, rate: 0.25 },

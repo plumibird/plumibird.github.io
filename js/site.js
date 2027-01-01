@@ -10,7 +10,34 @@ const CONFIG = {
 document.documentElement.classList.add('js');
 const EN = document.documentElement.lang.startsWith('en');
 const L = (pt, en) => (EN ? en : pt);
-const PT_ONLY = ['/anuncie', '/parceiros', '/obrigado'];
+const PT_ONLY = ['/anuncie', '/parceiros', '/parceiro', '/obrigado'];
+const REF = {
+  key: 'plumi-ref', days: 30, rx: /^[a-z0-9_]{3,20}$/,
+  get() {
+    try {
+      const r = JSON.parse(localStorage.getItem(REF.key));
+      if (r && REF.rx.test(r.p) && Date.now() - r.t < REF.days * 864e5) return r;
+      localStorage.removeItem(REF.key);
+    } catch {}
+    return null;
+  },
+  set(r) { try { if (r) localStorage.setItem(REF.key, JSON.stringify(r)); else localStorage.removeItem(REF.key); } catch {} },
+  async hit(k, p) {
+    const r = await fetch('https://plumi-api.glvs.workers.dev/v1/ref', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p, k }), keepalive: true });
+    if (!r.ok) throw new Error(String(r.status));
+    return (await r.json()).valid;
+  },
+  link(url) { const r = REF.get(); return r ? url + (url.includes('?') ? '&' : '?') + 'p=' + r.p : url; },
+};
+{
+  const q = new URLSearchParams(location.search), p = (q.get('p') || '').toLowerCase();
+  if (REF.rx.test(p)) {
+    const old = REF.get();
+    REF.set({ p, t: Date.now(), wait: 1, old: old && !old.wait && old.p !== p ? { p: old.p, t: old.t } : undefined });
+    q.delete('p');
+    history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
+  }
+}
 const PAGES = {baixar: 'download', novidades: 'changelog', privacidade: 'privacy', termos: 'terms'};
 const ANCHORS = {baixar: 'download', precos: 'pricing', telas: 'screens', duvidas: 'faq', diversao: 'fun', destaques: 'highlights', confianca: 'trust', como: 'how', recursos: 'features', fundador: 'founders', comprar: 'buy', reembolso: 'refund', aviso: 'notice', conteudo: 'content'};
 const flip = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
@@ -69,7 +96,7 @@ if (PHONE) for (const el of $$('.btn[data-download], .btn[data-file]')) {
   el.dataset.send = '';
 }
 async function sendToPc() {
-  const url = location.origin + (EN ? '/en/download' : '/baixar');
+  const url = REF.link(location.origin + (EN ? '/en/download' : '/baixar'));
   if (navigator.share) {
     try { await navigator.share({ title: 'Plumi', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -93,6 +120,16 @@ function toast(msg, withDiscord = false) {
   t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), withDiscord ? 7000 : 4200);
 }
+
+(async () => {
+  const r = REF.get();
+  if (!r?.wait) return;
+  try {
+    if (!(await REF.hit('v', r.p))) { REF.set(r.old); return; }
+    REF.set({ p: r.p, t: r.t });
+    toast(L(`Você veio pela indicação de ${r.p}.`, `You came through ${r.p}'s link.`));
+  } catch {}
+})();
 
 const FEATHER = ['#FF5EBF', '#FF3B30', '#FF6A00', '#FFA7C2', '#FFD9A8'];
 function feathers(el, n = 16) {
@@ -164,6 +201,14 @@ document.addEventListener('click', (e) => {
   if (b) {
     const url = { life: CONFIG.buyLife, month: CONFIG.buyMonth, family: CONFIG.buyFamily }[b.dataset.buy];
     if (url) { b.href = url; return; }
+    const ref = REF.get();
+    if (ref && CONFIG.buy) {
+      const plan = { month: L('1 ou 3 meses', '1 or 3 months'), year: L('1 ano', '1 year'), family: L('Família', 'Family') }[b.dataset.buy] || '';
+      b.href = CONFIG.buy; b.target = '_blank'; b.rel = 'noopener';
+      const text = L(`Quero o Plumi Pro (${plan}). Indicação: ${ref.p}`, `I want Plumi Pro (${plan}). Referred by: ${ref.p}`);
+      navigator.clipboard?.writeText(text).then(() => toast(L('Abrindo o Discord. Copiamos o seu pedido: abra um ticket e cole.', 'Opening Discord. We copied your order: open a ticket and paste it.')), () => toast(text));
+      return;
+    }
     if (CONFIG.buy) { b.href = CONFIG.buy; b.target = '_blank'; b.rel = 'noopener'; toast(L('Abrindo o Discord. Lá, abra um ticket pra comprar.', 'Opening Discord. Open a ticket there to buy.')); return; }
     e.preventDefault(); toast(L('A venda do Pro abre depois do beta. Entra no Discord pra saber quando abrir.', 'Pro sales open after the beta. Join the Discord to know when.'), true);
   }
@@ -185,8 +230,8 @@ document.addEventListener('click', (e) => {
   if (!msg) return;
   box.querySelector('span').innerHTML = msg; box.classList.add('show');
   box.querySelector('[data-copy]')?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast(L('Link copiado. É só abrir no PC.', 'Link copied. Just open it on your PC.')); }
-    catch { toast(location.href.split('#')[0]); }
+    try { await navigator.clipboard.writeText(REF.link(location.href.split('#')[0])); toast(L('Link copiado. É só abrir no PC.', 'Link copied. Just open it on your PC.')); }
+    catch { toast(REF.link(location.href.split('#')[0])); }
   });
 })();
 
@@ -389,6 +434,8 @@ function betaAsk(href) {
     d.addEventListener('close', () => {
       if (d.returnValue !== 'ok') return;
       try { localStorage.setItem('fb-terms', '2026-12-23'); } catch {}
+      const ref = REF.get();
+      if (ref) REF.hit('d', ref.p).catch(() => {});
       location.href = d.dataset.href;
       toast(L('Piu! Baixando. Se o Windows avisar, é só seguir os passos aqui embaixo.', 'Tweet! Downloading. If Windows shows a warning, just follow the steps below.'));
     });

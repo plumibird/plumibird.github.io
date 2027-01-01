@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua página de parceiro | Plumi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/logo-32.png">
+<link rel="stylesheet" href="css/site.css?v=04c061c7">
+<link rel="stylesheet" href="css/parceiros.css?v=4ec7a37d">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular pro conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+    <a class="btn btn-main" href="/parceiros#regras">Ver as regras</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="block pt-me">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Parceiros Plumi</span>
+        <h1 id="me-t">Sua página de parceiro</h1>
+        <p id="me-s" role="status">Carregando seus números...</p>
+      </div>
+      <div id="me" hidden>
+        <div class="pt-link"><span><small>Seu link</small><b id="me-link"></b></span><button class="btn btn-main" id="me-copy" type="button">Copiar link</button></div>
+        <dl class="pt-nums">
+          <div><dt>Visitas</dt><dd id="n-visits"></dd></div>
+          <div><dt>Downloads</dt><dd id="n-downloads"></dd></div>
+          <div><dt>Vendas</dt><dd id="n-sales"></dd></div>
+          <div><dt>Em prazo de reembolso</dt><dd id="n-waiting"></dd></div>
+          <div><dt>Liberado</dt><dd id="n-ready"></dd></div>
+          <div><dt>Já pago</dt><dd id="n-paid"></dd></div>
+        </dl>
+        <h2>Suas vendas</h2>
+        <ul class="pt-sales" id="me-list"></ul>
+        <p class="pt-note">Visitas e downloads contam uma vez por conexão por dia. Download não é instalação: o app não avisa quando é instalado. Esta página é só sua, então não compartilhe o endereço dela.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+    <span>Feito no Brasil. Seu PC, suas regras.</span>
+    <nav aria-label="Rodapé"><a href="/">Início</a><a href="/parceiros">Parceiros</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></nav>
+  </div>
+</footer>
+<script type="module" src="js/site.js?v=0fa3eb77"></script>
+<script type="module" src="js/parceiro.js?v=361dd458"></script>
+</body>
+</html>
