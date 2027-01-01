@@ -15,7 +15,7 @@
 <meta property="og:description" content="Indique o Plumi e ganhe por cada Pro vendido.">
 <meta property="og:image" content="img/logo-256.png">
 <link rel="stylesheet" href="css/site.css?v=04c061c7">
-<link rel="stylesheet" href="css/parceiros.css?v=8d58d766">
+<link rel="stylesheet" href="css/parceiros.css?v=b342be89">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -183,11 +183,16 @@
       <div class="pt-form-wrap">
         <p class="pt-closed" id="form-closed">O formulário ainda não está recebendo inscrições.</p>
         <form class="pt-form" id="form" novalidate>
-          <p class="pt-safe"><span data-i="shield"></span><span><b>Não pedimos CPF, senha nem chave Pix.</b> Todos os campos abaixo são obrigatórios.</span></p>
+          <p class="pt-safe"><span data-i="shield"></span><span><b>Não pedimos CPF, senha nem chave Pix.</b> Só o campo marcado como opcional pode ficar em branco.</span></p>
           <h3 class="pt-step">Sobre a sua divulgação</h3>
           <div class="pt-f"><label for="f-redeTipo">Sua rede principal</label><select id="f-redeTipo" name="redeTipo" required aria-describedby="e-redeTipo"><option value="">Escolha a rede</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Kwai</option><option>Twitch</option><option>X (Twitter)</option><option>Facebook</option><option>Servidor do Discord</option><option>Site ou blog</option><option>Outra</option></select><span class="pt-err" id="e-redeTipo"></span></div>
-          <div class="pt-f"><label for="f-perfil" id="l-perfil">Seu @ ou link do perfil</label><input id="f-perfil" name="perfil" type="text" maxlength="160" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@seuperfil" required aria-describedby="e-perfil"><span class="pt-err" id="e-perfil"></span></div>
-          <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><small id="h-plano">Uma ou duas frases já bastam.</small><textarea id="f-plano" placeholder="Ex.: um vídeo mostrando o Raio-X no meu PC" name="plano" rows="3" maxlength="1000" required aria-describedby="e-plano h-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
+          <div class="pt-f" id="w-outra" hidden><label for="f-redeOutra">Qual rede?</label><input id="f-redeOutra" name="redeOutra" type="text" maxlength="30" placeholder="Nome da rede" required disabled aria-describedby="e-redeOutra"><span class="pt-err" id="e-redeOutra"></span></div>
+          <div class="pt-f"><label for="f-perfil" id="l-perfil">Seu usuário</label><div class="pt-at" id="w-perfil"><span aria-hidden="true">@</span><input id="f-perfil" name="perfil" type="text" maxlength="160" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil" required aria-describedby="e-perfil"></div><span class="pt-err" id="e-perfil"></span></div>
+          <fieldset class="pt-chips" aria-describedby="e-formato"><legend>Como você pretende divulgar?</legend><small>Marque quantas quiser.</small>
+            <div><label><input type="checkbox" name="formato" value="Vídeo curto"><span>Vídeo curto</span></label><label><input type="checkbox" name="formato" value="Vídeo longo"><span>Vídeo longo</span></label><label><input type="checkbox" name="formato" value="Live"><span>Live</span></label><label><input type="checkbox" name="formato" value="Post ou story"><span>Post ou story</span></label><label><input type="checkbox" name="formato" value="Grupo ou comunidade"><span>Grupo ou comunidade</span></label><label><input type="checkbox" name="formato" value="Site ou blog"><span>Site ou blog</span></label></div>
+            <span class="pt-err" id="e-formato"></span>
+          </fieldset>
+          <div class="pt-f"><label for="f-plano">Quer contar mais? <small>(opcional)</small></label><textarea id="f-plano" name="plano" rows="2" maxlength="800" placeholder="Ex.: um vídeo mostrando o Raio-X no meu PC" aria-describedby="e-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
           <h3 class="pt-step">Pra gente falar com você</h3>
           <div class="pt-f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><span class="pt-err" id="e-nome"></span></div>
           <fieldset class="pt-canal"><legend>Por onde prefere que a gente fale com você?</legend>
@@ -221,6 +226,6 @@
   </div>
 </footer>
 <script type="module" src="js/site.js?v=652326c8"></script>
-<script type="module" src="js/parceiros.js?v=2f3194a5"></script>
+<script type="module" src="js/parceiros.js?v=3848da4d"></script>
 </body>
 </html>

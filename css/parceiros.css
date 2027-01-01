@@ -86,3 +86,20 @@
 .pt-ty + .block { padding-top: 0; }
 .pt-three { grid-template-columns: 1fr; }
 @media (min-width: 760px) { .pt-three { grid-template-columns: repeat(3, 1fr); } }
+.pt-f[hidden] { display: none; }
+.pt-at { position: relative; }
+.pt-at > span { position: absolute; left: 14px; top: 0; height: 50px; display: none; align-items: center; color: var(--muted); font-size: 16px; }
+.pt-at.on > span { display: flex; }
+.pt-at.on input { padding-left: 34px; }
+.pt-chips { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pt-chips legend { padding: 0; font-weight: 600; font-size: 15px; }
+.pt-chips small { display: block; margin: 6px 0 10px; font-size: 14px; color: var(--muted); }
+.pt-chips > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-chips label { position: relative; }
+.pt-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.pt-chips label span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 75%, var(--bg)); cursor: pointer; transition: box-shadow .15s ease, background .15s ease; }
+.pt-chips input:checked + span { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+.pt-chips input:checked + span::before { content: "✓"; margin-right: 7px; color: var(--accent); }
+.pt-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pt-chips .pt-err { display: block; margin-top: 8px; }
+.pt-chips .pt-err:empty { display: none; }

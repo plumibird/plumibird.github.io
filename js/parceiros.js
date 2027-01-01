@@ -38,8 +38,9 @@ send.disabled = !open;
 const MSG = {
   nome: 'Escreva o seu nome.',
   redeTipo: 'Escolha a sua rede principal.',
-  perfil: 'Escreva o seu @ ou o link.',
-  plano: 'Conte em uma frase como pretende divulgar.',
+  redeOutra: 'Escreva o nome da rede.',
+  perfil: 'Falta preencher este campo.',
+  formato: 'Marque pelo menos uma opção.',
   maior18: 'O programa é só pra maiores de 18 anos.',
   regras: 'Pra participar, precisa aceitar as regras.',
   privacidade: 'Pra enviar, precisa aceitar o aviso de privacidade.',
@@ -89,11 +90,40 @@ const setCanal = () => {
 };
 for (const el of $$('[name="canal"]', form)) el.addEventListener('change', setCanal);
 setCanal();
-const NET = { 'Servidor do Discord': ['Link do convite do servidor', 'discord.gg/...'], 'Site ou blog': ['Link do site', 'seusite.com'], Outra: ['Qual rede e qual o seu perfil?', 'Nome da rede, @seuperfil'] };
-const net = $('#f-redeTipo');
-net.addEventListener('change', () => { const [l, h] = NET[net.value] || ['Seu @ ou link do perfil', '@seuperfil']; $('#l-perfil').textContent = l; $('#f-perfil').placeholder = h; });
-const fields = $$('[name]:not([type="radio"])', form);
-const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || el.value.trim() !== '');
+const NET = { Facebook: ['Link do seu perfil ou página', 'facebook.com/...'], 'Servidor do Discord': ['Link do convite do servidor', 'discord.gg/...'], 'Site ou blog': ['Link do site', 'seusite.com'] };
+const net = $('#f-redeTipo'), other = $('#f-redeOutra'), user = $('#f-perfil'), userBox = $('#w-perfil');
+const PAGES = ['channel', 'c', 'user', 'p', 'reel', 'reels', 'watch', 'shorts', 'share', 'video'];
+const usesAt = () => !NET[net.value] && !/[/\s]/.test(user.value.trim());
+const tidyUser = (full) => {
+  if (!NET[net.value]) {
+    let v = user.value.replace(/^\s*@+/, '');
+    const m = full && /^(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}\/@?([^/?#\s]+)/i.exec(v.trim());
+    if (m && !PAGES.includes(m[1].toLowerCase())) v = m[1];
+    if (v !== user.value) user.value = v;
+  }
+  userBox.classList.toggle('on', usesAt());
+};
+const setNet = () => {
+  const [l, h] = NET[net.value] || ['Seu usuário', 'seuperfil'];
+  $('#l-perfil').textContent = l;
+  user.placeholder = h;
+  other.disabled = net.value !== 'Outra';
+  $('#w-outra').hidden = other.disabled;
+  tidyUser(true);
+};
+net.addEventListener('change', setNet);
+user.addEventListener('input', () => tidyUser(false));
+user.addEventListener('blur', () => tidyUser(true));
+setNet();
+const formats = $$('[name="formato"]', form);
+const checkFormats = () => {
+  const ok = formats.some((el) => el.checked);
+  $('#e-formato').textContent = ok ? '' : MSG.formato;
+  return ok;
+};
+for (const el of formats) el.addEventListener('change', () => { if ($('#e-formato').textContent) checkFormats(); });
+const fields = $$('[name]:not([type="radio"]):not([name="formato"])', form);
+const valid = (el) => el.disabled || el.checkValidity() && (el.type === 'checkbox' || !el.required || el.value.trim() !== '');
 const check = (el) => {
   const ok = valid(el), err = $('#e-' + el.name);
   el.setAttribute('aria-invalid', String(!ok));
@@ -118,13 +148,16 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!open || busy) return;
   status.textContent = '';
+  tidyUser(true);
   const bad = fields.filter((el) => !check(el));
+  if (!checkFormats()) bad.push(formats[0]);
+  bad.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
   if (bad.length) { bad[0].focus(); return; }
   const data = Object.fromEntries(fields.map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value.trim()]));
   data.canal = canal;
-  data.rede = data.redeTipo + ': ' + data.perfil;
-  delete data.redeTipo;
-  delete data.perfil;
+  data.rede = (other.disabled ? data.redeTipo : data.redeOutra) + ': ' + (usesAt() ? '@' : '') + data.perfil;
+  data.plano = formats.filter((el) => el.checked).map((el) => el.value).join(', ') + (data.plano ? '\n' + data.plano : '');
+  for (const k of ['redeTipo', 'redeOutra', 'perfil']) delete data[k];
   setBusy(true);
   try {
     const r = await fetch(C.FORM_ENDPOINT, {
