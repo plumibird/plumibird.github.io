@@ -1,5 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const brl = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+const label = (b, text) => { const n = [...b.childNodes].find((x) => x.nodeType === 3); if (n) n.data = text; else b.append(text); };
 const day = (t) => new Date(t * 1000).toLocaleDateString('pt-BR');
 
 const state = (s) => {
@@ -42,7 +43,7 @@ async function load() {
   if (!me.list.length) list.append(Object.assign(document.createElement('li'), { textContent: 'Nenhuma venda ainda.' }));
   $('#me-copy').onclick = async (e) => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(link); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar link'; }, 1600); } catch { $('#me-link').textContent = link; }
+    try { await navigator.clipboard.writeText(link); label(b, 'Copiado'); setTimeout(() => label(b, 'Copiar link'), 1600); } catch { $('#me-link').textContent = link; }
   };
   $('#me').hidden = false;
 }

@@ -1,6 +1,7 @@
 const CONFIG = {
   released: true,
   download: '/baixar',
+  shop: false,
   buyMonth: '',
   buyLife: '', buyFamily: '',
   buy: 'https://discord.gg/AX8AQD9GdT',
@@ -10,7 +11,7 @@ const CONFIG = {
 document.documentElement.classList.add('js');
 const EN = document.documentElement.lang.startsWith('en');
 const L = (pt, en) => (EN ? en : pt);
-const PT_ONLY = ['/anuncie', '/parceiros', '/parceiro', '/obrigado'];
+const PT_ONLY = ['/anuncie', '/parceiros', '/parceiro', '/obrigado', '/comprar', '/pedido'];
 const REF = {
   key: 'plumi-ref', days: 30, rx: /^[a-z0-9_]{3,20}$/,
   get() {
@@ -201,6 +202,7 @@ document.addEventListener('click', (e) => {
   if (b) {
     const url = { life: CONFIG.buyLife, month: CONFIG.buyMonth, family: CONFIG.buyFamily }[b.dataset.buy];
     if (url) { b.href = url; return; }
+    if (CONFIG.shop && !EN) { b.href = '/comprar?plano=' + ({ month: 'mes', family: 'familia' }[b.dataset.buy] || 'ano'); return; }
     const ref = REF.get();
     if (ref && CONFIG.buy) {
       const plan = { month: L('1 ou 3 meses', '1 or 3 months'), year: L('1 ano', '1 year'), family: L('Família', 'Family') }[b.dataset.buy] || '';

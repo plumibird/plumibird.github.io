@@ -9,7 +9,7 @@
 <title>Privacidade | Plumi</title>
 <meta name="description" content="O que o Plumi guarda, o que sai do seu PC e quando. Resumo: sem telemetria, e a internet só é usada quando você pede.">
 <link rel="icon" href="img/logo-32.png">
-<link rel="stylesheet" href="css/site.css?v=eb453e82">
+<link rel="stylesheet" href="css/site.css?v=04c061c7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -28,7 +28,7 @@
     <li>Suas preferências (tema, favoritos, sobreposições) e o resultado dos testes que você rodou.</li>
     <li>A chave do Pro, se você ativar, e a autorização que o servidor do Plumi devolve.</li>
   </ul>
-  <p>Nada disso é enviado pra gente. Se você desinstalar e apagar essa pasta, não sobra nada.</p>
+  <p>Nada disso é enviado pra gente, menos a chave do Pro, que o servidor confere, e o que você ligar por vontade própria (veja abaixo). Se você desinstalar e apagar essa pasta, não sobra nada.</p>
 
   <h2>Quando o app usa a internet</h2>
   <p>Só quando você pede, e o app avisa antes:</p>
@@ -37,7 +37,7 @@
     <li><b>Teste e troca de DNS:</b> pergunta a alguns servidores de DNS públicos qual responde mais rápido.</li>
     <li><b>Ping na sobreposição:</b> se você ligar, mede o tempo de resposta enquanto estiver ligada.</li>
     <li><b>Instalar e atualizar programas:</b> usa o winget, da própria Microsoft.</li>
-    <li><b>Ativar o Pro:</b> manda pro servidor do Plumi a chave e um código do PC. O código é um resumo embaralhado da identificação do Windows: não dá pra voltar ao original e não diz quem você é. Depois, o app confere a chave a cada 7 dias quando tem internet (até 30 dias sem internet, o Pro continua). O servidor guarda só o número da chave, o código do PC e as datas da ativação, pra uma chave valer em um PC por vez.</li>
+    <li><b>Ativar o Pro:</b> manda pro servidor do Plumi a chave e um código do PC. O código é um resumo embaralhado da identificação do Windows: não dá pra voltar ao original e não diz quem você é. Depois, o app confere a chave a cada 7 dias quando tem internet (até 30 dias sem internet, o Pro continua). O servidor guarda só o número da chave, o código do PC e as datas da ativação, pra uma chave valer em um PC por vez. Se você desativar, o código daquele PC some em até 31 dias.</li>
     <li><b>Anúncios (só no grátis):</b> se você aceitar, o app baixa a lista do servidor do Plumi. O servidor só soma "+1 visto" e "+1 clique" por anúncio, sem saber quem viu e sem guardar IP. Pra não contar a mesma conexão duas vezes no mesmo dia, fica um código embaralhado que não dá pra voltar ao IP e é apagado no dia seguinte. Recusou? O app mostra só os que já vêm dentro dele.</li>
     <li><b>Perfil na nuvem (opcional):</b> se você ligar em Perfil, o app manda pro servidor do Plumi o código do PC, o apelido, a foto escolhida (uma das caras do passarinho), as conquistas e os números do app (varreduras, espaço liberado, ajustes). Nada do Windows, dos seus arquivos ou de quem você é. Serve pra guardar o perfil e dar as insígnias. Você desliga quando quiser em Perfil, e aí tudo é apagado do servidor.</li>
     <li><b>Perfil público (Pro, opcional):</b> se você escolher um @ e deixar público, qualquer pessoa com o link vê o apelido, a foto, as insígnias, as conquistas e esses números. A página não aparece em buscadores. Perfis com apelido ofensivo podem ser escondidos pela equipe.</li>
@@ -48,7 +48,7 @@
   <p>Esse relatório vai pra sua área de transferência, e só sai do PC se você colar em algum lugar. Ele nunca inclui IP, senha, nome de usuário, nome do PC ou número de série.</p>
 
   <h2>Este site</h2>
-  <p>Sem cookies, sem ferramenta de análise e sem nada carregado de outros sites. O site guarda no seu próprio navegador a sua escolha de tema e de idioma, que você aceitou os termos ao baixar e, se você veio pelo link de um parceiro, o nome desse link. A empresa que hospeda o site pode guardar registros técnicos de acesso (como IP e horário) por segurança, como em qualquer site.</p>
+  <p>Sem cookies, sem ferramenta de análise e sem nada carregado de outros sites. O site guarda no seu próprio navegador a sua escolha de tema e de idioma, que você aceitou os termos ao baixar e, se você veio pelo link de um parceiro, o nome desse link. Se você comprar pelo site, guarda também o link do seu pedido. A empresa que hospeda o site pode guardar registros técnicos de acesso (como IP e horário) por segurança, como em qualquer site.</p>
   <p>O link do Discord leva pra fora do site. Lá vale a privacidade do próprio Discord.</p>
   <p>Pra mostrar o aviso de Windows 10, o site pergunta ao seu navegador a versão do Windows. Essa informação fica no seu navegador e não é enviada pra lugar nenhum.</p>
 
@@ -63,7 +63,9 @@
   <p>O app não manda nada sobre a indicação: ele não avisa que foi instalado nem o que você faz nele.</p>
 
   <h2>Compra do Pro</h2>
-  <p>O pagamento é feito por uma empresa de pagamentos, que trata os dados do cartão ou do Pix. A gente recebe só o necessário pra mandar a chave e cuidar de reembolso: seu e-mail e o que você comprou.</p>
+  <p>No Discord, a gente vê o seu usuário e o que você escrever no ticket.</p>
+  <p>Quando a compra é pelo site, o pagamento acontece na página do Mercado Pago, que trata os seus dados e os do cartão ou do Pix. O servidor do Plumi guarda só o número do pedido, o plano, o valor, as datas, o número do pagamento, o número da chave e, se houver, o nome do link do parceiro. Não guarda nome, e-mail, CPF nem cartão. Como vendedor, a gente pode ver no Mercado Pago os dados que ele mostra sobre quem pagou, e usa só pra reembolso, suporte e obrigações da lei.</p>
+  <p>Pedido que não foi pago é apagado em até 31 dias.</p>
 
   <h2>Inscrição de parceiro</h2>
   <p>Se você se inscrever em <a href="/parceiros">Parceiros</a>, recebemos o que você preencher: nome, o contato que você escolher (WhatsApp ou e-mail), rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord, que guarda a mensagem até a gente apagar. Se você entrar na turma, o servidor guarda o nome do seu link, as somas de visitas e downloads e as suas vendas. Pra pedir a exclusão, abra um ticket no <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord do Plumi</a>.</p>
@@ -75,6 +77,6 @@
   <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
   <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/termos">Termos</a><a href="/parceiros">Parceiros</a><a href="/anuncie">Anuncie</a><a href="/novidades">Novidades</a><a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener" data-discord>Discord</a></nav>
 </div></footer>
-<script type="module" src="js/site.js?v=21a3a9fd"></script>
+<script type="module" src="js/site.js?v=1d95fd89"></script>
 </body>
 </html>

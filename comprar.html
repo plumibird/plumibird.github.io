@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar o Plumi Pro | Plumi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/logo-32.png">
+<link rel="stylesheet" href="css/site.css?v=04c061c7">
+<link rel="stylesheet" href="css/parceiros.css?v=4ec7a37d">
+<link rel="stylesheet" href="css/compra.css?v=dec5c82a">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular pro conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+    <a class="btn btn-ghost" href="/pro">O que vem no Pro</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="block pt-me">
+    <div class="wrap buy">
+      <div class="head">
+        <span class="kicker">Plumi Pro</span>
+        <h1>Escolha seu plano</h1>
+        <p>Você paga uma vez e a chave aparece na hora. Não renova sozinho.</p>
+      </div>
+      <p class="buy-card" id="b-last" hidden>Você já fez um pedido neste navegador. <a href="/pedido">Ver o pedido</a></p>
+      <div class="buy-card buy-line" id="b-closed" hidden><b>A compra pelo site ainda não abriu.</b> Por enquanto, a venda é no nosso <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord</a>.</div>
+      <form id="b-form">
+        <fieldset class="pt-plans">
+          <legend>Plano</legend>
+          <label class="pt-plan"><input type="radio" name="plano" value="366x1"><span class="pt-plan-box"><span><b>1 ano</b><small>1 PC</small></span><span class="pt-plan-earn"><b data-price="366x1">R$ 59,90</b></span></span></label>
+          <label class="pt-plan"><input type="radio" name="plano" value="366x3"><span class="pt-plan-box"><span><b>Família, 1 ano</b><small>3 PCs ao mesmo tempo</small></span><span class="pt-plan-earn"><b data-price="366x3">R$ 99,90</b></span></span></label>
+          <label class="pt-plan"><input type="radio" name="plano" value="93x1"><span class="pt-plan-box"><span><b>3 meses</b><small>93 dias, 1 PC</small></span><span class="pt-plan-earn"><b data-price="93x1">R$ 29,90</b></span></span></label>
+          <label class="pt-plan"><input type="radio" name="plano" value="31x1"><span class="pt-plan-box"><span><b>1 mês</b><small>31 dias, 1 PC</small></span><span class="pt-plan-earn"><b data-price="31x1">R$ 14,90</b></span></span></label>
+        </fieldset>
+        <p class="buy-small" id="b-ref" hidden></p>
+        <button class="btn btn-main btn-big" id="b-pay" type="submit" disabled>Pagar</button>
+        <p class="pt-status" id="b-s" role="status"></p>
+        <p class="buy-small">O pagamento é por Pix ou cartão, na página do Mercado Pago. O Plumi é pra Windows 11. Ao pagar, você aceita os <a href="/termos">termos</a>.</p>
+        <p class="buy-small"><b>7 dias pra pedir o dinheiro de volta</b>, sem precisar explicar. <a href="/termos#reembolso">Como funciona</a></p>
+        <p class="buy-small" id="b-seller" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+    <span>Feito no Brasil. Seu PC, suas regras.</span>
+    <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></nav>
+  </div>
+</footer>
+<script type="module" src="js/site.js?v=1d95fd89"></script>
+<script type="module" src="js/compra.js?v=87e87737"></script>
+</body>
+</html>

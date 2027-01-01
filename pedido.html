@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu pedido | Plumi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/logo-32.png">
+<link rel="stylesheet" href="css/site.css?v=04c061c7">
+<link rel="stylesheet" href="css/parceiros.css?v=4ec7a37d">
+<link rel="stylesheet" href="css/compra.css?v=dec5c82a">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular pro conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="32" height="32">Plumi</a>
+    <a class="btn btn-ghost" href="/baixar">Baixar o Plumi</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="block pt-me">
+    <div class="wrap buy">
+      <div class="head">
+        <span class="kicker">Plumi Pro</span>
+        <h1 id="o-t">Seu pedido</h1>
+        <p id="o-s" role="status">Conferindo o pagamento...</p>
+      </div>
+      <div id="o-key" hidden>
+        <div class="buy-key"><small>Sua chave</small><b id="o-code"></b><button class="btn btn-main" id="o-copy" type="button">Copiar chave</button></div>
+        <p class="buy-small" id="o-days"></p>
+        <ol class="buy-steps">
+          <li>Abra o Plumi no PC. Ainda não tem? <a href="/baixar">Baixe grátis</a>.</li>
+          <li>Entre em <b>Plumi Pro</b> e cole a chave.</li>
+          <li>Clique em <b>Ativar</b>. Pronto!</li>
+        </ol>
+      </div>
+      <button class="btn btn-main btn-big" id="o-again" type="button" hidden>Já paguei, conferir agora</button>
+      <a class="btn btn-main btn-big" id="o-buy" href="/comprar" hidden>Ver os planos</a>
+      <div class="buy-card" id="o-box" hidden>
+        <p><b id="o-plan"></b></p>
+        <p>Pedido <span id="o-id"></span></p>
+        <p>Guarde o link deste pedido. É por ele que você vê a chave de novo, então não compartilhe.</p>
+        <button class="btn btn-ghost" id="o-link" type="button">Copiar o link do pedido</button>
+      </div>
+      <p class="buy-small">Algum problema? Fale com a gente no <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord</a> e mande o número do pedido. Nunca mande a chave.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo-128.png" alt="" width="28" height="28">Plumi</a>
+    <span>Feito no Brasil. Seu PC, suas regras.</span>
+    <nav aria-label="Rodapé"><a href="/">Início</a><a href="/pro">Pro</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></nav>
+  </div>
+</footer>
+<script type="module" src="js/site.js?v=1d95fd89"></script>
+<script type="module" src="js/compra.js?v=87e87737"></script>
+</body>
+</html>
