@@ -37,6 +37,7 @@ send.disabled = !open;
 const MSG = {
   nome: 'Escreva o seu nome.',
   email: 'Escreva um e-mail válido, tipo nome@exemplo.com.',
+  whats: 'Confira o número, com DDD. Ou deixe em branco.',
   rede: 'Escreva o link ou o @ da sua rede principal.',
   plano: 'Conte em uma frase como pretende divulgar.',
   maior18: 'O programa é só pra maiores de 18 anos.',
@@ -44,7 +45,7 @@ const MSG = {
   privacidade: 'Pra enviar, precisa aceitar o aviso de privacidade.',
 };
 const fields = $$('[name]', form);
-const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || el.value.trim() !== '');
+const valid = (el) => el.checkValidity() && (el.type === 'checkbox' || !el.required || el.value.trim() !== '');
 const check = (el) => {
   const ok = valid(el), err = $('#e-' + el.name);
   el.setAttribute('aria-invalid', String(!ok));

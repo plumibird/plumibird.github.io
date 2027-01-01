@@ -61,3 +61,4 @@
 .pt-out .btn { width: 100%; }
 .pt-out p { font-size: 14px; color: var(--muted); }
 @media (min-width: 860px) { .pt-sim { grid-template-columns: 1fr 1fr; gap: 28px; } .pt-out { padding: 32px; } }
+.pt-f label small { font-size: 14px; font-weight: 400; color: var(--muted); }

@@ -15,7 +15,7 @@
 <meta property="og:description" content="Indique o Plumi e ganhe por cada Pro vendido.">
 <meta property="og:image" content="img/logo-256.png">
 <link rel="stylesheet" href="css/site.css?v=04c061c7">
-<link rel="stylesheet" href="css/parceiros.css?v=3f34de99">
+<link rel="stylesheet" href="css/parceiros.css?v=2d271036">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -164,7 +164,7 @@
         <details class="rv"><summary>E se a pessoa pedir reembolso?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>A comissão daquela venda é cancelada. Por isso ela só é liberada <span data-v="days">7</span> dias após a compra.</p></details>
         <details class="rv"><summary>Vocês pedem CPF ou chave Pix na inscrição?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <p>Não. Se alguém pedir esses dados nesta etapa, não é o formulário do Plumi.</p></details>
+          <p>Não. Os dados pra pagamento só são combinados com quem entrar na turma. Se alguém pedir isso na inscrição, não é o formulário do Plumi.</p></details>
       </div>
     </div>
   </section>
@@ -181,6 +181,7 @@
         <form class="pt-form" id="form" novalidate>
           <div class="pt-f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><span class="pt-err" id="e-nome"></span></div>
           <div class="pt-f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="pt-err" id="e-email"></span></div>
+          <div class="pt-f"><label for="f-whats">WhatsApp <small>(opcional)</small></label><input id="f-whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\)\s.\-]{8,24}" placeholder="(11) 90000-0000" aria-describedby="e-whats"><span class="pt-err" id="e-whats"></span></div>
           <div class="pt-f"><label for="f-rede">Rede social principal</label><input id="f-rede" name="rede" type="text" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="Link ou @ e qual rede" required aria-describedby="e-rede"><span class="pt-err" id="e-rede"></span></div>
           <div class="pt-f"><label for="f-plano">Como você pretende divulgar?</label><textarea id="f-plano" name="plano" rows="4" maxlength="1000" required aria-describedby="e-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
           <div class="pt-checks">
@@ -189,7 +190,7 @@
             <div class="pt-c"><label><input type="checkbox" name="privacidade" required aria-describedby="e-privacidade"><span>Li e aceito o <a href="#privacidade">aviso de privacidade</a>.</span></label><span class="pt-err" id="e-privacidade"></span></div>
           </div>
           <div class="pt-priv" id="privacidade">
-            <p><b>Privacidade.</b> Coletamos o que você preenche aqui: nome, e-mail, rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você sobre o programa. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord.</p>
+            <p><b>Privacidade.</b> Coletamos o que você preenche aqui: nome, e-mail, WhatsApp (se você quiser), rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você sobre o programa. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord.</p>
             <p>Pra pedir a exclusão, abra um ticket no <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord do Plumi</a>.</p>
           </div>
           <p class="pt-status" id="form-status" role="alert"></p>
@@ -198,7 +199,7 @@
         <div class="pt-done" id="form-done" tabindex="-1" role="status" hidden>
           <img src="img/logo-128.png" alt="" width="72" height="72">
           <h3>Inscrição enviada</h3>
-          <p>A inscrição não garante a vaga. Se você entrar na primeira turma, a gente fala com você pelo e-mail que você informou.</p>
+          <p>A inscrição não garante a vaga. Se você entrar na primeira turma, a gente fala com você pelo contato que você deixou.</p>
         </div>
       </div>
     </div>
@@ -213,6 +214,6 @@
   </div>
 </footer>
 <script type="module" src="js/site.js?v=aa70f31e"></script>
-<script type="module" src="js/parceiros.js?v=c35fd8e0"></script>
+<script type="module" src="js/parceiros.js?v=818c89ff"></script>
 </body>
 </html>
