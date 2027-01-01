@@ -121,3 +121,4 @@
 .pt-safe { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--muted); }
 .pt-safe .i { display: block; width: 16px; height: 16px; }
 @media (prefers-reduced-motion: reduce) { .pt-s { animation: none; } .pt-prog i { transition: none; } }
+.pt-dev { margin: 24px auto 0; text-align: left; font-size: 15px; }
