@@ -7,7 +7,7 @@ export const PARTNERS = {
   plans: {
     familia: { name: 'Família, 1 ano', price: 99.90, rate: 0.25 },
     ano: { name: '1 ano', price: 59.90, rate: 0.25 },
-    trimestre: { name: '3 meses', price: 22.90, rate: 0.25 },
+    trimestre: { name: '3 meses', price: 29.90, rate: 0.25 },
     mes: { name: '30 dias', price: 14.90, rate: 0.35 },
   },
 };

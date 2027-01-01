@@ -2,9 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8vUf43h7c1gHGIPLqiQDtOfoLzxqP+hTHT8H/KKL+k=' 'sha256-K/4Ka9+qyTdLmHR9hBQ+rFA64NJYic346NDUf8KgvUM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plumi-api.glvs.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('fb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<script>if(/^(\/en)?\/(?!(img|css|js)\/)[a-z]+\/$/.test(location.pathname))location.replace(location.pathname.slice(0,-1)+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada | Plumi</title>
 <meta name="robots" content="noindex">

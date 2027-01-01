@@ -7,11 +7,12 @@ const state = (s) => {
   if (s.paid) return 'Paga em ' + day(s.paid);
   return s.free * 1000 <= Date.now() ? 'Liberada' : 'Libera em ' + day(s.free);
 };
+const OPTIONS = ['', 'Participação', 'Vídeo dedicado', 'Parceiro fixo'];
 const row = (s) => {
   const li = document.createElement('li'), left = document.createElement('span'), right = document.createElement('span');
   const add = (to, tag, text) => to.append(Object.assign(document.createElement(tag), { textContent: text }));
   add(left, 'b', s.plan);
-  add(left, 'small', day(s.created) + (s.bonus ? ' · com bônus de estreia' : ''));
+  add(left, 'small', day(s.created) + (s.bonus ? ' · com bônus de ' + brl(s.bonus) : ''));
   add(right, 'b', brl(s.earn + s.bonus));
   add(right, 'small', state(s));
   li.classList.toggle('off', s.cancelled);
@@ -32,7 +33,7 @@ async function load() {
   if (!r.ok) { say.textContent = me.error || 'Não deu pra carregar agora. Tente de novo daqui a pouco.'; return; }
   const link = location.origin + '/?p=' + me.code;
   $('#me-t').textContent = 'Oi, ' + me.code + '!';
-  say.textContent = me.on ? 'Aqui estão os números do seu link.' : 'Seu link está pausado: ele não conta visitas nem vendas novas.';
+  say.textContent = me.on ? 'Aqui estão os números do seu link.' + (OPTIONS[me.level] ? ' Sua opção: ' + OPTIONS[me.level] + '.' : '') : 'Seu link está pausado: ele não conta visitas nem vendas novas.';
   $('#me-link').textContent = link.replace('https://', '');
   for (const k of ['visits', 'downloads', 'sales']) $('#n-' + k).textContent = me[k].toLocaleString('pt-BR');
   for (const k of ['waiting', 'ready', 'paid']) $('#n-' + k).textContent = brl(me[k]);
