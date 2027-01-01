@@ -15,7 +15,7 @@
 <meta property="og:description" content="Indique o Plumi e ganhe por cada Pro vendido.">
 <meta property="og:image" content="img/logo-256.png">
 <link rel="stylesheet" href="css/site.css?v=04c061c7">
-<link rel="stylesheet" href="css/parceiros.css?v=b342be89">
+<link rel="stylesheet" href="css/parceiros.css?v=bbec2c9a">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular pro conteúdo</a>
@@ -178,30 +178,40 @@
       <div class="head rv">
         <span class="kicker">Inscrição</span>
         <h2>Quero participar.</h2>
-        <p>Inscrições para a primeira turma.</p>
+        <p>Inscrições para a primeira turma, em 4 etapas curtas.</p>
       </div>
       <div class="pt-form-wrap">
         <p class="pt-closed" id="form-closed">O formulário ainda não está recebendo inscrições.</p>
         <form class="pt-form" id="form" novalidate>
-          <p class="pt-safe"><span data-i="shield"></span><span><b>Não pedimos CPF, senha nem chave Pix.</b> Só o campo marcado como opcional pode ficar em branco.</span></p>
-          <h3 class="pt-step">Sobre a sua divulgação</h3>
+          <div class="pt-prog"><span id="prog-t" aria-live="polite">Etapa 1 de 4</span><div aria-hidden="true"><i id="prog-b"></i></div></div>
+          <section class="pt-s" data-step>
+            <div><h3 class="pt-step" tabindex="-1">Onde você publica?</h3><p>Escolha a sua rede principal.</p></div>
           <div class="pt-f"><label for="f-redeTipo">Sua rede principal</label><select id="f-redeTipo" name="redeTipo" required aria-describedby="e-redeTipo"><option value="">Escolha a rede</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Kwai</option><option>Twitch</option><option>X (Twitter)</option><option>Facebook</option><option>Servidor do Discord</option><option>Site ou blog</option><option>Outra</option></select><span class="pt-err" id="e-redeTipo"></span></div>
           <div class="pt-f" id="w-outra" hidden><label for="f-redeOutra">Qual rede?</label><input id="f-redeOutra" name="redeOutra" type="text" maxlength="30" placeholder="Nome da rede" required disabled aria-describedby="e-redeOutra"><span class="pt-err" id="e-redeOutra"></span></div>
           <div class="pt-f"><label for="f-perfil" id="l-perfil">Seu usuário</label><div class="pt-at" id="w-perfil"><span aria-hidden="true">@</span><input id="f-perfil" name="perfil" type="text" maxlength="160" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil" required aria-describedby="e-perfil"></div><span class="pt-err" id="e-perfil"></span></div>
-          <fieldset class="pt-chips" aria-describedby="e-formato"><legend>Como você pretende divulgar?</legend><small>Marque quantas quiser.</small>
+          </section>
+          <section class="pt-s" data-step>
+            <div><h3 class="pt-step" tabindex="-1">Como você pretende divulgar?</h3><p>Marque quantas opções quiser.</p></div>
+          <fieldset class="pt-chips" aria-describedby="e-formato" aria-label="Formatos de divulgação">
             <div><label><input type="checkbox" name="formato" value="Vídeo curto"><span>Vídeo curto</span></label><label><input type="checkbox" name="formato" value="Vídeo longo"><span>Vídeo longo</span></label><label><input type="checkbox" name="formato" value="Live"><span>Live</span></label><label><input type="checkbox" name="formato" value="Post ou story"><span>Post ou story</span></label><label><input type="checkbox" name="formato" value="Grupo ou comunidade"><span>Grupo ou comunidade</span></label><label><input type="checkbox" name="formato" value="Site ou blog"><span>Site ou blog</span></label></div>
             <span class="pt-err" id="e-formato"></span>
           </fieldset>
           <div class="pt-f"><label for="f-plano">Quer contar mais? <small>(opcional)</small></label><textarea id="f-plano" name="plano" rows="2" maxlength="800" placeholder="Ex.: um vídeo mostrando o Raio-X no meu PC" aria-describedby="e-plano"></textarea><span class="pt-err" id="e-plano"></span></div>
-          <h3 class="pt-step">Pra gente falar com você</h3>
+          </section>
+          <section class="pt-s" data-step>
+            <div><h3 class="pt-step" tabindex="-1">Como a gente fala com você?</h3><p>Só pra falar da sua inscrição e do programa.</p></div>
           <div class="pt-f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><span class="pt-err" id="e-nome"></span></div>
-          <fieldset class="pt-canal"><legend>Por onde prefere que a gente fale com você?</legend>
+          <fieldset class="pt-canal"><legend>Por onde prefere?</legend>
             <label><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="canal" value="email"><span>E-mail</span></label>
           </fieldset>
-          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><small id="h-contato">Só pra falar da sua inscrição e do programa.</small><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato h-contato"><span class="pt-err" id="e-contato"></span></div>
+          <div class="pt-f"><label for="f-contato" id="l-contato">Seu WhatsApp, com DDD</label><input id="f-contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="(11) 90000-0000" autocapitalize="none" spellcheck="false" required aria-describedby="e-contato"><span class="pt-err" id="e-contato"></span></div>
+          </section>
+          <section class="pt-s" data-step>
+            <div><h3 class="pt-step" tabindex="-1">Tudo certo?</h3><p>Confira antes de enviar.</p></div>
+            <dl class="pt-rev"><div><dt>Rede</dt><dd id="r-rede"></dd><button type="button" data-go="0" aria-label="Alterar rede">Alterar</button></div><div><dt>Divulgação</dt><dd id="r-formato"></dd><button type="button" data-go="1" aria-label="Alterar divulgação">Alterar</button></div><div><dt>Contato</dt><dd id="r-contato"></dd><button type="button" data-go="2" aria-label="Alterar contato">Alterar</button></div></dl>
           <div class="pt-checks">
             <div class="pt-c"><label><input type="checkbox" name="maior18" required aria-describedby="e-maior18"><span>Confirmo que tenho 18 anos ou mais.</span></label><span class="pt-err" id="e-maior18"></span></div>
-            <div class="pt-c"><label><input type="checkbox" name="regras" required aria-describedby="e-regras"><span>Li e aceito as <a href="#regras">regras do programa</a>.</span></label><span class="pt-err" id="e-regras"></span></div>
+            <div class="pt-c"><label><input type="checkbox" name="regras" required aria-describedby="e-regras"><span>Li e aceito as <a href="/parceiros#regras" target="_blank" rel="noopener">regras do programa</a>.</span></label><span class="pt-err" id="e-regras"></span></div>
             <div class="pt-c"><label><input type="checkbox" name="privacidade" required aria-describedby="e-privacidade"><span>Li e aceito o <a href="#privacidade">aviso de privacidade</a>.</span></label><span class="pt-err" id="e-privacidade"></span></div>
           </div>
           <details class="pt-priv" id="privacidade">
@@ -209,10 +219,11 @@
             <p>Coletamos o que você preenche aqui: nome, o contato que você escolher (WhatsApp ou e-mail), rede social, como pretende divulgar e as confirmações. Usamos só pra avaliar a inscrição e falar com você sobre o programa. A inscrição passa pelo servidor do Plumi, sem ficar guardada nele, e chega num canal privado da equipe no Discord.</p>
             <p>Pra pedir a exclusão, abra um ticket no <a href="https://discord.gg/AX8AQD9GdT" target="_blank" rel="noopener">Discord do Plumi</a>.</p>
           </details>
+          </section>
           <p class="pt-status" id="form-status" role="alert"></p>
-          <button class="btn btn-main btn-big" id="send" type="submit" disabled><span id="send-label">Enviar inscrição</span></button>
-          <p class="pt-next">Depois de enviar, a gente lê a inscrição. Se você entrar na turma, falamos com você pelo contato escolhido.</p>
+          <div class="pt-nav"><button class="pt-back" id="back" type="button" hidden>Voltar</button><button class="btn btn-main" id="send" type="submit" disabled><span id="send-label">Continuar</span></button></div>
         </form>
+        <p class="pt-safe"><span data-i="lock"></span><span>Não pedimos CPF, senha nem chave Pix.</span></p>
       </div>
     </div>
   </section>
@@ -226,6 +237,6 @@
   </div>
 </footer>
 <script type="module" src="js/site.js?v=652326c8"></script>
-<script type="module" src="js/parceiros.js?v=3848da4d"></script>
+<script type="module" src="js/parceiros.js?v=d4c82599"></script>
 </body>
 </html>

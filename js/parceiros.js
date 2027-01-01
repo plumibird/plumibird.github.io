@@ -33,7 +33,6 @@ simulate();
 const form = $('#form'), send = $('#send'), label = $('#send-label'), status = $('#form-status');
 const open = Boolean(C.FORM_ENDPOINT);
 $('#form-closed').hidden = open;
-send.disabled = !open;
 
 const MSG = {
   nome: 'Escreva o seu nome.',
@@ -134,29 +133,67 @@ for (const el of fields) el.addEventListener(el.type === 'checkbox' ? 'change' :
 
 for (const el of fields) if (el.type !== 'checkbox') el.addEventListener('blur', () => { if (el.value.trim()) check(el); });
 const notice = $('#privacidade');
-$('a[href="#privacidade"]', form).addEventListener('click', () => { notice.open = true; });
+$('a[href="#privacidade"]', form).addEventListener('click', (e) => { e.preventDefault(); notice.open = true; notice.scrollIntoView({ block: 'nearest' }); });
 
-let busy = false;
+const steps = $$('[data-step]', form), back = $('#back'), last = steps.length - 1;
+let at = 0, busy = false;
+const redeText = () => (other.disabled ? net.value : other.value.trim()) + ': ' + (usesAt() ? '@' : '') + user.value.trim();
+const formatText = () => formats.filter((el) => el.checked).map((el) => el.value).join(', ');
+const paint = () => {
+  label.textContent = busy ? 'Enviando...' : at === last ? 'Enviar inscrição' : 'Continuar';
+  send.disabled = busy || !open;
+  back.hidden = at === 0;
+  back.disabled = busy;
+};
+const show = (n, move = true) => {
+  at = n;
+  steps.forEach((el, i) => { el.hidden = i !== n; });
+  $('#prog-t').textContent = `Etapa ${n + 1} de ${steps.length}`;
+  $('#prog-b').style.transform = `scaleX(${(n + 1) / steps.length})`;
+  status.textContent = '';
+  if (n === last) {
+    $('#r-rede').textContent = redeText();
+    $('#r-formato').textContent = formatText();
+    $('#r-contato').textContent = $('#f-nome').value.trim() + ', ' + contact.value.trim();
+  }
+  paint();
+  if (!move) return;
+  const top = form.getBoundingClientRect().top;
+  if (top < 90 || top > innerHeight / 2) form.scrollIntoView({ block: 'start' });
+  $('.pt-step', steps[n]).focus({ preventScroll: true });
+};
+const go = (n) => { history.pushState({ step: n }, ''); show(n); };
+const firstBad = (n) => {
+  tidyUser(true);
+  const bad = fields.filter((el) => steps[n].contains(el) && !check(el));
+  if (steps[n].contains(formats[0]) && !checkFormats()) bad.unshift(formats[0]);
+  return bad[0];
+};
+history.replaceState({ step: 0 }, '');
+addEventListener('popstate', (e) => { const n = e.state?.step; if (n === undefined || busy) return; let k = 0; while (k < n && !firstBad(k)) k++; show(k); });
+back.addEventListener('click', () => go(at - 1));
+for (const el of $$('[data-go]', form)) el.addEventListener('click', () => go(Number(el.dataset.go)));
+show(0, false);
+
 const setBusy = (on) => {
   busy = on;
   form.setAttribute('aria-busy', String(on));
-  send.disabled = on;
-  label.textContent = on ? 'Enviando...' : 'Enviar inscrição';
+  paint();
 };
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!open || busy) return;
   status.textContent = '';
-  tidyUser(true);
-  const bad = fields.filter((el) => !check(el));
-  if (!checkFormats()) bad.push(formats[0]);
-  bad.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
-  if (bad.length) { bad[0].focus(); return; }
+  for (let n = 0; n <= at; n++) {
+    const bad = firstBad(n);
+    if (bad) { if (n !== at) show(n); bad.focus(); return; }
+  }
+  if (at < last) { go(at + 1); return; }
   const data = Object.fromEntries(fields.map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value.trim()]));
   data.canal = canal;
-  data.rede = (other.disabled ? data.redeTipo : data.redeOutra) + ': ' + (usesAt() ? '@' : '') + data.perfil;
-  data.plano = formats.filter((el) => el.checked).map((el) => el.value).join(', ') + (data.plano ? '\n' + data.plano : '');
+  data.rede = redeText();
+  data.plano = formatText() + (data.plano ? '\n' + data.plano : '');
   for (const k of ['redeTipo', 'redeOutra', 'perfil']) delete data[k];
   setBusy(true);
   try {
@@ -168,6 +205,7 @@ form.addEventListener('submit', async (e) => {
     });
     if (!r.ok) throw new Error(String(r.status));
     form.reset();
+    show(0, false);
     location.href = '/obrigado#ok';
   } catch {
     status.textContent = 'Não deu pra confirmar o envio. O que você escreveu continua aqui: confira a internet e tente de novo.';
